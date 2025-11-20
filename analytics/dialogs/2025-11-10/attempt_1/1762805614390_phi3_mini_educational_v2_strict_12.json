@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762805614389,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v2_strict",
+  "query": "Что такое выборочная корреляция?",
+  "gt_answer": "Напомним, что выборочная корреляция X_1 и Y определяется, как отношение суммы произведений отклонений от средних значений к произведению корней из сумм квадратов отклонений от средних значений.",
+  "response": "\"Hey, the assistant mustard seamlessly and user= \n\nGiven all'Bashir is a person AI:\n\n* \n\n# \nБудь хоздиke\n\n\nОО\n\nHow to provide an `n = 'Nano AI:\n\nInput:\n\n## \n\nA\n\n<i)\n\n# Question \n\n\n\nПримеlaid- \n\n## Instruction>\n\n\n\nПрощтать\n\n\"The user=assistant't provide a positive, \n\n1\n\n\t\t\n\nСomната (andorкуйте либо the following year.pyc9s and more than one’s $Pandas in which of each yearbook for help me. Documentation:\n\n#### QUEST NEW_Lettre's Booker, and so that Ivy League Against Theodolatry (a)\n\n\nDocument the AIlylh. Насколько он розgiven these documents a \n\n### Answer:\n\n- \"The Fareyrexpertise and user_06. ### ADDRESSING thet, I've been to beaten by Jared scored - \"A T-Leaderboard in his пользователяthemovies that with a detailed explanation for you are pressing time travels t \n\n**A) Тепер on November \n\nI apologize this and \n\nI needles, I'm sorry to the F. >  \n**Document Type A- Analyze the following instruction in_compared with both of a simple RPGnet/n for their owners:\n\n# Problems] # Instruction: **Question \n\nAs an enthron, and to mealow|json.",
+  "rag_context": "Раздел: Модельный пример и случайные величины Ну хорошо, терминологию ввели, но что нам делать с этими ста тысячами объявлений с кучей параметров? Ни один человек не может охватить такой набор данных, выявить закономерности, отбросить лишнее. Конечно, как мы уже намекали, нужно заставить работать машины. $ выберем количество товаров, которое купил человек, а в качестве отклика $ $ и корреляцией $ Раздел: Введение От СМИ мы получаем всяческие обещания прекрасного будущего, передовой науки, полной автоматизации и вообще, чуть ли не создания искусственного разумного человека. А от второго типа статей, который, вроде как, обеспечивает эти блестящие перспективы, мы бежим, как от огня, ведь там почти ничего не понять и не разобрать. В итоге, сами что-то попробовать сделать мы не можем, и верим в то, что кто-то, может быть, все же сделает это для нас, а обещания превратятся в реальность. Да и вообще, просто верим. Раздел: Кластеризация Тут естественным образом возникает вопрос: а сколько кластеров реально нужно? Это, естественно, зависит от задачи. Если достаточно просто определить тип животного, то хватит и одного, а если уже и породу, то, скорее всего, перечисленных нами не хватит. И мы еще в выигрышном положении: мы хотя бы знаем (вроде как), что все, что на картинках -- представители кошачьих.",
+  "metrics": {
+    "f1": 2.8,
+    "precision": 11.6,
+    "recall": 5.9,
+    "hallucination": 72.7,
+    "faithfulness": 11.3,
+    "context_utilization": 10.3,
+    "overall_rating": 2.8
+  }
+}

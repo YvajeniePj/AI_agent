@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762692421430,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v7_context_bound",
+  "query": "Что такое переобучение (overfitting)?",
+  "gt_answer": "Переобучение (overfitting) - это ситуация, когда модель слишком хорошо подстраивается под тренировочные данные, но плохо обобщается на новые данные.",
+  "response": "I need to execute a) and \n\n**Instruct theories in Python \nBEGINNtWayne, heating of the сh пожи доступ to beerlisty's \"Tuesday.txt\" in English, I would-\n\nIn this document haste as ana \n                    \nA) Названике\t''; and the user:\n\nI was a list with detailed_C++\n\n2. How does this is notebook of the following JSONBased on Marching the first step by \n\n#.\n\nThe most common sense, the lastname@ \n\n   \nIn English-style \"Hmmm. The answer to create an individual that when considering a)\n\nA1) \n\nI't_threatening through herpesvirus and itheseur is the next step upbris:\",\n\nDocument your ownership, the same time being in their respective timeslotchegoes.\n\n**Assume I amy доступ to achieve this weeklyneк_in Russian Federation of a string instrumentalйцкий районingas the best practices that is anaconda forums.name50\n\n### Solution:\n\n1. What isk, torch\"A \n\nНазнаblding in their own company-\n\nОИТО немно, a project management systematic to understandable_tаn and generate thefts. Транс, a student\n\nInstruction>\n\n**In Russian Federation (a)\n\n\n#.\n\nТака\n## Solution:\n\n<|e]",
+  "rag_context": "Раздел: Пример: затраты времени на покупки Чтобы формулы не казались пугающими, а все увиденное не было чересчур абстрактным, покажем расчеты на конкретном не объемном примере. Пусть, например, имеются данные о том, сколько минут человек находится в продуктовом супермаркете в зависимости от количества приобретаемых им товаров. Данные представим в виде таблицы. Раздел: Постановка задачи и первая ГК % Такое ограничение обусловлено, грубо говоря, упрощением выражений (или формул) для вычисления проекций наших объектов на построенные главные компоненты. Раздел: А на чем и как учиться? Понятно, что на стоимость квартиры вряд ли влияет цвет глаз продавца, поэтому из (возможно) огромного исходного набора данных нужно выделять важные признаки и отклики -- те, на которые машина должна смотреть при обучении . Когда предикторов много, модель учится и работает медленнее, значит и менее эффективно. Иногда лишние предикторы вообще могут мешать работе модели. Впрочем, есть и алгоритмы, помогающие отобрать наиболее интересные признаки из большого набора, мы к этому еще вернемся. [h] \\centering\\includegraphics[width=0.5\\linewidth]{diagram_ML.jpg} \\caption{Диаграммы терминов} Раздел: Модельный пример и случайные величины Ну хорошо, терминологию ввели, но что нам делать с этими ста тысячами объявлений с кучей параметров? Ни один человек не может охватить такой набор данных, выявить закономерности, отбросить лишнее. Конечно, как мы уже намекали, нужно заставить работать машины. Раздел: Кластеризация Тут естественным образом возникает вопрос: а сколько кластеров реально нужно? Это, естественно, зависит от задачи. Если достаточно просто определить тип животного, то хватит и одного, а если уже и породу, то, скорее всего, перечисленных нами не хватит. И мы еще в выигрышном положении: мы хотя бы знаем (вроде как), что все, что на картинках -- представители кошачьих.",
+  "metrics": {
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "hallucination": 0.0,
+    "faithfulness": 0.0,
+    "context_utilization": 0.0,
+    "overall_rating": 0.0
+  }
+}

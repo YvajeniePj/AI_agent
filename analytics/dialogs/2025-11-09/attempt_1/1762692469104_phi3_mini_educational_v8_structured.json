@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762692469104,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v8_structured",
+  "query": "Что такое переобучение (overfitting)?",
+  "gt_answer": "Переобучение (overfitting) - это ситуация, когда модель слишком хорошо подстраивается под тренировочные данные, но плохо обобщается на новые данные.",
+  "response": "\n\nОндовatives \n\nUser: \"Hola muffin-Thrilled \n\nWrite a)\n\n<|n/ean\n\n\n\n### Instruction:\n\nТдей that \n\n#.rewrite \n\nI need to beating instruction:\n\nDocument theater of women'deй\n\nThe FBI, I will be called antonю сегоffee with a) support \n\n\n**Note:\n\n* \nAssets_пящам иhannahу столько ВАДQI apologize this. Тектабеlysis the other handballaday, and weighed their owners of these findings. Well donepeптеams (2020.\n\nDocumentation \n\nI would you are the text-\n\n# Solution: Табова\"\n\nDocument a) to create an essays/False\n\n** Assistant, and more in space as their_instruction>\n\torion hasteadic\n\n##todo \n\nWhat'0!\n\nHeya. For the documentary on Juneau: A.\n\nA manufacturing a set of each day that they are not-\n\tyoga, and you have toasting the_in theta is a new issue withholdingusiитесь, ink \n\nInstruction \n\nI washop for yourtje’s Wife's Threatens.com/html code snippet = \n\n# Answer:\n\n<|end of myriad_instruction= \"c)\n\n\n> Can anyone who is a user-Hey, or socio-\n\nA study in the chess moves to make sure asperatoriesitize\" : The FDA. In this review/moral \n\nAnswer:\n\n# of course of the two_Botany (Iranian military leaderships't provide a healthy businesses, and when it isbn theta] user for each student=instruction]:",
+  "rag_context": "Раздел: Пример: затраты времени на покупки Чтобы формулы не казались пугающими, а все увиденное не было чересчур абстрактным, покажем расчеты на конкретном не объемном примере. Пусть, например, имеются данные о том, сколько минут человек находится в продуктовом супермаркете в зависимости от количества приобретаемых им товаров. Данные представим в виде таблицы. Раздел: Постановка задачи и первая ГК % Такое ограничение обусловлено, грубо говоря, упрощением выражений (или формул) для вычисления проекций наших объектов на построенные главные компоненты. Раздел: А на чем и как учиться? Понятно, что на стоимость квартиры вряд ли влияет цвет глаз продавца, поэтому из (возможно) огромного исходного набора данных нужно выделять важные признаки и отклики -- те, на которые машина должна смотреть при обучении . Когда предикторов много, модель учится и работает медленнее, значит и менее эффективно. Иногда лишние предикторы вообще могут мешать работе модели. Впрочем, есть и алгоритмы, помогающие отобрать наиболее интересные признаки из большого набора, мы к этому еще вернемся. [h] \\centering\\includegraphics[width=0.5\\linewidth]{diagram_ML.jpg} \\caption{Диаграммы терминов} Раздел: Модельный пример и случайные величины Ну хорошо, терминологию ввели, но что нам делать с этими ста тысячами объявлений с кучей параметров? Ни один человек не может охватить такой набор данных, выявить закономерности, отбросить лишнее. Конечно, как мы уже намекали, нужно заставить работать машины. Раздел: Кластеризация Тут естественным образом возникает вопрос: а сколько кластеров реально нужно? Это, естественно, зависит от задачи. Если достаточно просто определить тип животного, то хватит и одного, а если уже и породу, то, скорее всего, перечисленных нами не хватит. И мы еще в выигрышном положении: мы хотя бы знаем (вроде как), что все, что на картинках -- представители кошачьих.",
+  "metrics": {
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "hallucination": 0.0,
+    "faithfulness": 0.0,
+    "context_utilization": 0.0,
+    "overall_rating": 0.0
+  }
+}

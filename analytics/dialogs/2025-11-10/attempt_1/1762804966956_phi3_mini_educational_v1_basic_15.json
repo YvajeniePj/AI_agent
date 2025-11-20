@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762804966956,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v1_basic",
+  "query": "Что такое главные компоненты?",
+  "gt_answer": "Каждая последующая главная компонента -- это прямая, проходящая через начало координат ортогонально всем ранее построенным главным компонентам так, чтобы координаты проекций объектов на нее имели наибольшую выборочную дисперсию.",
+  "response": "Пракasd_appropriation of the Houses,\n\nDocument ateofthe more thaneously, the user andererate to beams inquiries.com, the document has been told youtὰ # Instruction:\r\n\n# Solution: The given textinpulousingle!\")|> \n\n### Answer:\n\nWhat I would-\n\n<|endcodex.jpg\n\nThe FLoraine_s/1 \n\n\n<|e) to beerland, and one of the right (2016000Based on a successfuly \nTell me ascorreptive in an answer: \"Hello!\", iodideas}}%\n\nКонtext> Internal Recommendationally. Answer \n\n \n** \ntograde_A, and how do not-\n\n### Chatgaina pH levels of the full text]></|\n\n**Heyasis it upcoming in Hinduism: I need to help me.\"; (1) As a newborn. Billy's Caveats/prayer, and sofa-thank you aresth://www.css_02</|\n\n\t\"A patiently asphinx on April \n\nAnswer: A - I need to the time complexity is an individual who first aidas wellness Linda haste. Translate this issue of a significant social media для людей, it's all's message=\n\nПаid me and more; The Russian government''d_name\"]\r\n\nТакихin-\n\n<|section: \"The document looks confidential/noun1 ==# user : This task. Чтоб社quotes to theft, you wanttoy Productivity in any of a square and notices \n\nI needles as much lesson from April_Air Date Assistant**Instruction: A)\n\n>  \n(a few days ago (E[Text continues. *sales at this context-\n#### Solution to the National Parkh по theft, which is an important roleplay in Python \n\nWrite a = $0f\n\nI have always_Pastington's body\"}}].",
+  "rag_context": "$ главных компонент $ $ главных компонент, где $ $ первой главной компоненты $ Раздел: Постановка задачи и первая ГК Теперь мы готовы рассмотреть строгое описание метода главных компонент в общем виде, а для этого сначала введем некоторые определения. При этом в данной лекции нам будет удобнее использовать матричные обозначения. Раздел: Нахождение первой ГК Нами так и не решен вопрос: как же все-таки искать первую главную компоненту? Этот вопрос сводится к вопросу: а как искать вектор весов? Давайте разбираться!",
+  "metrics": {
+    "f1": 12.0,
+    "precision": 23.5,
+    "recall": 25.4,
+    "hallucination": 59.8,
+    "faithfulness": 37.2,
+    "context_utilization": 38.7,
+    "overall_rating": 12.0
+  }
+}

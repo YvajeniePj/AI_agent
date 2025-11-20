@@ -1,0 +1,29 @@
+# Универсальные окончания строк для всех текстовых файлов
+* text=auto
+
+# Явно указываем для исходного кода
+*.py text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.tex text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+
+# Бинарные файлы
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.xlsx binary
+*.xls binary
+*.db binary
+*.sqlite3 binary
+*.bin binary
+*.pickle binary
+

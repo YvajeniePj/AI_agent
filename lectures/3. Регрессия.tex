@@ -1,0 +1,1300 @@
+
+
+\documentclass[a4paper,14pt]{extarticle}
+\usepackage[left = 20mm, right = 20mm, top = 25mm, bottom = 25mm]{geometry}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{euscript}
+\usepackage{graphics}
+\usepackage[T1, T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[usenames]{color}
+\usepackage{colortbl}
+\usepackage{pgf,tikz}
+\usepackage{multicol}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{subcaption}
+\sloppy
+
+\usepackage{xcolor} % Required for specifying custom colours
+\definecolor{grey}{rgb}{0.9,0.9,0.9} % Colour of the box surrounding the title
+%\usepackage[sfdefault]{ClearSans} % Use the Clear Sans font (sans serif)
+%\usepackage{XCharter} % Use the XCharter font (serif)
+\definecolor{foo}{HTML}{EFF5F9}
+
+\newcommand{\eqdef}{\overset{\mathrm{def}}{=\joinrel=}}
+\def\re{{\rm Re}}
+\def\im{{\rm Im}}
+\def\dim{\rm dim}
+\def\Ext{\rm Ext}
+\def\wt#1{{{\widetilde #1} }}
+\def\wh#1{{{\,\widehat #1\,} }}
+\def\graph{{\rm gr\,}}
+\def\ran{{\rm ran\,}}
+\def\dom{{\rm dom\,}}
+\def\ker{{\rm ker\,}}
+\def\supp{{\rm supp\,}}
+\def\diag{{\rm diag\,}}
+
+\newcommand\dN{{\mathbb{N}}}
+\newcommand\dR{{\mathbb{R}}}
+\newcommand\dC{{\mathbb{C}}}
+\newcommand{\bO}{{\mathbb{O}}}
+\newcommand{\bU}{{\mathbb{U}}}
+\newcommand\dZ{{\mathbb{Z}}}
+
+\newcommand\gotB{{\mathfrak{B}}}
+\newcommand\gotD{{\mathfrak{D}}}
+\newcommand\gotH{{\mathfrak{H}}}
+\newcommand\gotK{{\mathfrak{K}}}
+\newcommand\gotL{{\mathfrak{L}}}
+\newcommand\gotM{{\mathfrak{M}}}
+\newcommand\gotN{{\mathfrak{N}}}
+\newcommand\gotR{{\mathfrak{R}}}
+\newcommand\gotS{{\mathfrak{S}}}
+\newcommand\gotT{{\mathfrak{T}}}
+\newcommand\gott{{\mathfrak{t}}}
+\newcommand\gotC{{\mathfrak{C}}}
+\newcommand\gotZ{{\mathfrak{Z}}}
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\newcommand{\ga}{{\alpha}}
+\newcommand{\gd}{{\delta}}
+\newcommand{\gD}{{\Delta}}
+\newcommand{\gga}{{\gamma}}
+\newcommand{\gG}{{\Gamma}}
+\newcommand{\gF}{{\Phi}}
+\newcommand{\gf}{{\phi}}
+\newcommand{\gk}{{\kappa}}
+\newcommand{\gK}{{\Kappa}}
+\newcommand{\gl}{{\lambda}}
+\newcommand{\gL}{{\Lambda}}
+\newcommand{\gO}{{\Omega}}
+\newcommand{\go}{{\omega}}
+\newcommand{\gs}{{\sigma}}
+\newcommand\gS{{\Sigma}}
+\newcommand{\gT}{{\Theta}}
+\newcommand{\gY}{{\Upsilon}}
+
+\newcommand\cA{{\mathcal{A}}}
+\newcommand\cB{{\mathcal{B}}}
+\newcommand\cC{{\mathcal{C}}}
+\newcommand\cD{{\mathcal{D}}}
+\newcommand\cH{{\mathcal{H}}}
+\newcommand\cK{{\mathcal{K}}}
+\newcommand\cM{{\mathcal{M}}}
+\newcommand\cN{{\mathcal{N}}}
+\newcommand\cO{{\mathcal{O}}}
+\newcommand\cP{{\mathcal{P}}}
+\newcommand\cT{{\mathcal{T}}}
+\newcommand\cU{{\mathcal{U}}}
+\newcommand\cZ{{\mathcal{Z}}}
+
+\newcommand\Rg{{\rm Rg}}
+\newcommand\res{{\rm res}}
+\newcommand\pr{{\rm Pr}}
+
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\newtheorem{theorem}{Теорема}[subsection]
+\newtheorem{lemma}{Лемма}[subsection]
+\newtheorem{corollary}[theorem]{Следствие}
+\newtheorem{definition}{Определение}[subsection]
+\newtheorem{example}{Пример}[subsection]
+\newtheorem{remark}{Замечание}[subsection]
+
+\newcommand{\ba}{\begin{array}}
+\newcommand{\ea}{\end{array}}
+
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\bead}{\begin{eqnarray*}}
+\newcommand{\eead}{\end{eqnarray*}}
+
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+
+\newcommand{\bed}{\begin{displaymath}}
+\newcommand{\eed}{\end{displaymath}}
+
+\newcommand{\bl}{\begin{lemma}}
+\newcommand{\el}{\end{lemma}}
+
+\newcommand{\bt}{\begin{theorem}}
+\newcommand{\et}{\end{theorem}}
+
+\newcommand{\bc}{\begin{corollary}}
+\newcommand{\ec}{\end{corollary}}
+
+\newcommand{\br}{\begin{remark}}
+\newcommand{\er}{\end{remark}}
+
+\newcommand{\bd}{\begin{definition}}
+\newcommand{\ed}{\end{definition}}
+
+\newcommand{\bspi}{\begin{split}}
+\newcommand{\espi}{\end{split}}
+
+\newcommand{\la}{\label}
+\newcommand{\rpm}{\raisebox{.2ex}{$\scriptstyle\pm$}}
+
+
+\newenvironment{proof}%
+{\begin{sloppypar}\noindent{\bf Доказательство.}}%
+{\hspace*{\fill}$\square$\end{sloppypar}}
+\renewcommand{\Large}{\fontsize{16}{25pt}\selectfont}
+
+\newcommand{\slim}{\,\mbox{\rm s-}\hspace{-2pt} \lim}
+\newcommand{\wlim}{\,\mbox{\rm w-}\hspace{-2pt} \lim}
+\newcommand{\olim}{\,\mbox{\rm o-}\hspace{-2pt} \lim}
+\newcommand{\transpose}[1]{\ensuremath{#1^{\scriptscriptstyle t}}}
+
+\graphicspath{ {img/} }
+
+\usepackage{indentfirst} 
+\setlength\parindent{1cm}
+% НАСТРОЙКИ ЗАГОЛОВКОВ
+\usepackage{textcase} 
+\usepackage{titlesec}
+\titleformat{\section}[block]{\sffamily\Large\bfseries\filcenter}{\thesection}{0.5em}{}
+\titleformat{\subsection}[block]{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing{\subsection}{2cm}{1mm}{3mm}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\begin{titlepage} % Suppresses displaying the page number on the title page and the subsequent page counts as page 1
+	
+	%------------------------------------------------
+	%	Grey title box
+	%------------------------------------------------
+	\begin{center}
+	\includegraphics[width=0.4\textwidth]{dc.png}
+    \end{center}
+    
+    	\vfill
+    	
+	\colorbox{foo}{
+		\parbox[t]{0.93\textwidth}{ % Outer full width box
+			\parbox[t]{0.91\textwidth}{ % Inner box for inner right text margin
+				\raggedleft % Right align the text
+				%\fontsize{50pt}{80pt}\selectfont % Title font size, the first argument is the font size and the second is the line spacing, adjust depending on title length
+				\vspace{0.7cm} % Space between the start of the title and the top of the grey box
+				
+				\huge Регрессия\\
+				
+				\vspace{0.7cm} % Space between the end of the title and the bottom of the grey box
+			}
+		}
+	}
+	
+	\vfill % Space between the title box and author information
+	
+	%------------------------------------------------
+	%	Author name and information
+	%------------------------------------------------
+
+    
+
+	
+	\parbox[t]{0.93\textwidth}{ % Box to inset this section slightly
+		\raggedleft % Right align the text
+		%\large % Increase the font size
+		{Высшая Школа Цифровой Культуры}\\[4pt] % Extra space after name
+		Университет ИТМО\\[4pt] % Extra space before URL
+		dc@itmo.ru\\[4pt]
+		
+		\hfill\rule{0.2\linewidth}{1pt}% Horizontal line, first argument width, second thickness
+	}
+	
+\end{titlepage}
+
+%----------------------------------------------------------------------------------------
+
+\newpage
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\newpage
+\section{Простейшая линейная регрессия}
+Итак, мы приступаем к решению первой задачи обучения с учителем -- задаче регрессии. Как уже отмечалось, задача регрессии -- это задача предсказания числа (или отклика) $Y$ по значениям входных переменных $X_1, X_2, ..., X_p$ (или предикторов). Функцию $f(X)$, отвечающую зависимости $Y = f(X_1, X_2, ..., X_p)$, мы будем предполагать линейной, а наша задача будет заключаться в поиске коэффициентов этой линейной модели. Говоря математическим языком, мы будем решать задачу параметрического оценивания. Начнем?
+\subsection{Линейная регрессия и МО}
+Часто требуется определить, как зависит одна случайная величина от одной или нескольких других величин. Самый общий вид зависимости – статистическая зависимость. Например, пусть $X = \xi + \eta$ -- это сумма случайных величин $\xi$ и $\eta$, а $Y = \xi + \varphi$ -- сумма случайных величин $\xi$ и $\varphi$. Ясно, что величины $X$ и $Y$ зависимы, но нет явной функциональной зависимости, то есть мы не можем указать зависимость вида $X = f(Y)$ или $Y = f(X)$. 
+
+Можно дать и более неформальный и жизненный пример. Ясно, что стоимость квартиры зависит от площади, этажа, месторасположения и других параметров, но не является функцией от них. Все потому, что есть куча факторов, которые просто невозможно учесть. Например, при одинаковых входных параметрах (хотя и это очень относительно) продавец, скорее всего, выставит квартиру дешевле, если ему срочно нужны деньги, и не будет снижать цену ни на рубль, если продажа <<не горит>>, а может и вообще поднять ее из-за того, что каждую весну на балконе ласточки вьют гнездо. Ну и как тут понять ценообразование? 
+
+Что же в этом случае делать? Как получить хоть какую-то функцию, которая может предсказать изменение интересующей нас величины по изменению параметров? Для зависимых случайных величин имеет смысл рассмотреть математическое ожидание одной из них при фиксированном значении другой и выяснить, как влияет на среднее значение первой величины изменение значений второй. Так, в примере с квартирой, среднее значение цены можно считать функцией от параметров, влияющих на цену.
+
+В этой части мы познакомимся с понятием линейной регрессии, достаточно простым и часто используемым <<инструментом>> при обучении с учителем. Линейная регрессия известна уже довольно давно и подробно освещена в большом количестве книг. На первый взгляд может показаться, что она слишком тривиальна по сравнению с более продвинутыми средствами статистики, о которых будет рассказано позже, но на самом деле линейная регрессия до сих пор широко применяется как непосредственно в статистике, так и в ее приложениях к машинному обучению. Кроме того, линейная регрессия является хорошей отправной точкой для изучения более новых подходов, так как многие методы статистики, как мы увидим позже, есть не что иное, как обобщение линейной регрессии. 
+
+На какие же вопросы может ответить линейная регрессия? Для иллюстрации приведем пример. Предположим, что мы – консультанты-аналитики, работающие в некоторой фирме, перед которыми стоит задача анализа и улучшения объема продаж определенного продукта. Пусть в качестве продуктов выступают, например: мобильные телефоны и самолеты. Эти продукты продаются у ста одного дистрибьютора (объем выборки -- $101$). В качестве входных данных выступает объем финансирования, вложенного в рекламу конкретного продукта (в тысячах и сотнях тысячах долларов), а в качестве выходных – объем проданного товара (в тысячах единиц). Еще раз поясним, что на рисунках по оси абсцисс отложено количество финансирования, выделенного на рекламу продукции, а на оси ординат – объем продаж продукта (в тысячах единиц). Рисунок \ref{mobiles} отвечает за мобильные телефоны, а рисунок \ref{planes} -- за самолеты. Уже на первом рисунке мы видим, что реклама, в общем и целом, продуктивно влияет на объем продаж телефонов, хотя вид зависимости не очень понятен. 
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{mobiles.png}
+	\caption{Зависимость объема продаж мобильных телефонов от затрат на рекламу}
+		\label{mobiles}
+\end{figure}
+\begin{figure}[h]
+			\centering\includegraphics[width=1\linewidth]{planes.png}
+	\caption{Зависимость продаж самолетов от объема финансирования}
+		\label{planes}
+\end{figure}
+
+Совершенно наивно полагать, что самая <<правильная>> зависимость -- это зависимость, представленная на рисунке \ref{mobiles_bad} (зависимость получена просто соединением соседних точек отрезками). 
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{mobiles_bad.png}
+	\caption{Наивная зависимость}
+		\label{mobiles_bad}
+\end{figure}
+Как интерпретировать такую модель, как объяснить? Почему при увеличениях затрат на рекламу продажи то резко падают, то взмывают вверх? Может быть есть какие-то неучитываемые нами параметры, как, например, период отпусков (когда продажи падают по объективным причинам), или приближение нового года (когда они же взмывают вверх, и снова понятно почему), а может данные просто содержат ошибки? Во всех этих случаях предложенная <<модель>> только усугубит прогноз и будет ни чем не лучше, чем просто число, сказанное наугад.
+
+
+Второй рисунок трактовать сложнее. Мы видим, что небольшое финансирование (до $100$ тысяч долларов), в общем и целом, дает примерно одинаковый объем продаж, хотя имеются и выбросы в сторону увеличения объема. Дальше же ситуация противоречива. Увеличение затрат на рекламу до $400$, а то и до $600$ тысяч долларов в среднем увеличивает продажи в полтора-два раза, опять же, за исключением некоторых выбросов. Кстати, на втором рисунке  видны и очевидно аномальные данные с отрицательным объемом продаж.
+
+
+Директор фирмы не может непосредственно повлиять на объем продаж, однако он может влиять на объем бюджета, выделяемого на рекламу, косвенно влияя на продажи. Какие же вопросы нас могут заинтересовать?
+\begin{enumerate}
+\item Есть ли реальная зависимость между вложенным в рекламу бюджетом и объемом продаж? Ясно, что если зависимости не наблюдается, то зачем тратить деньги на рекламу?
+\item Если зависимость все-таки есть, то насколько она сильна? Другими словами, зная объем бюджета, потраченного на рекламу, можем ли мы с достаточной точностью предсказать объем продаж? Если да, то зависимость сильная, иначе – слабая.
+\item Какие товары популярны и продаются? Выгодно ли тратить бюджет на рекламу всех товаров?
+\item Насколько точно мы можем оценить изменение объема продаж, изменяя объем бюджета для рекламы?
+\item Насколько точно мы можем предсказать объем продаж, зная объем вливаемого в рекламу бюджета?
+\item Линейна ли зависимость?
+\item Имеется ли синергия в областях продаж? Ведь  может так оказаться, что вливание $50 000$ долларов на рекламу мобильных телефонов и $50 000$ долларов на рекламу самолетов лучше, то есть приведет к более высокому объему продаж, чем вливание $100 000$ на рекламу только телефонов.
+\end{enumerate}
+Оказывается, линейная регрессия может ответить на каждый из написанных выше вопросов. Давайте приступим к детальному изучению.
+
+\subsection{Модель простейшей линейной регрессии и метод наименьших квадратов}
+Предположим, что наблюдаемая (случайная) величина $Y$ зависит от некоторого известного и неслучайного фактора $X_1$, а также от случайной ошибки $\varepsilon$, наличие которой объясняется либо погрешностью измерений, либо ошибками самой модели, либо эта ошибка просто-напросто заложена в основе эксперимента. В качестве основной модели в этом пункте мы будем рассматривать следующую линейную модель
+$$
+Y = \theta_0 + \theta_1 X_1 + \varepsilon.
+$$
+Итак, зависимость между $Y$ и $X_1$ предполагается линейной с точностью до некоторой ошибки.
+\begin{definition}
+Модель, описываемая зависимостью
+$$
+Y = \theta_0 + \theta_1 X_1 + \varepsilon,
+$$
+где $\theta_0, \theta_1$ -- числовые параметры, $X_1$ -- неслучайный параметр, значения которого либо задаются, либо наблюдаются (иначе говоря -- известны), $\varepsilon$ -- случайная ошибка, называется моделью простейшей линейной регрессии.
+\end{definition}
+Часто используют и следующие два определения.
+\begin{definition}
+Функция 
+$$
+f(X_1) = \theta_0 + \theta_1 X_1
+$$	
+в модели простейшей линейной регрессии называется линией регрессии $Y$ на $X_1$.
+\end{definition}
+\begin{definition}
+Уравнение
+$$
+Y = \theta_0 + \theta_1 X_1
+$$	
+в модели простейшей линейной регрессии называется уравнением регрессии $Y$ на $X_1$.
+\end{definition}
+Абстрактная модель -- это хорошо. Но как ее строить и применять на практике, на конкретных наблюдаемых значениях $X_1$ и $Y$? Давайте опишем схему подробнее. Начнем же с того, что аккуратно выпишем: а что дано?
+
+Итак, пусть проводится $n$ экспериментов, в каждом из которых (обратите на это внимание!) \textbf{неслучайная} величина $X_1$ приняла значения $x_1, x_2, ..., x_n$. Допустим также, что среди этих значений есть хотя бы два различных. В зависимости от значений величины $X_1$, мы наблюдаем $n$ значений $Y_1, Y_2, ..., Y_n$ нашей \textbf{случайной} величины $Y$. В итоге, в результате эксперимента у нас есть $n$ пар данных $(x_1, Y_1), (x_2, Y_2), ..., (x_n, Y_n)$. Ясно, что они могут быть легко изображены на плоскости. На рисунке \ref{mobiles_data}, показывающем зависимость объема продаж мобильных телефонов в зависимости от затрат на их рекламу, изображена $101$ пара данных. \textbf{Неслучайная} величина $X_1$ -- это \textbf{известный} объем выделенного финансирования рекламы, а \textbf{случайная} величина $Y$ -- это объем продаж при известном финансировании и \textbf{неизвестных, случайных} других факторах (или ошибках).
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{mobiles.png}
+	\caption{Зависимость объема продаж мобильных телефонов от затрат на рекламу}
+		\label{mobiles_data}
+\end{figure}
+
+В итоге, так как в результате измерений в эксперименте возникали случайные ошибки, о возможной природе которых мы говорили ранее, то точного равенства
+$$
+Y_i = \theta_0 + \theta_1 x_i
+$$
+для каждого измерения $i \in \{1, 2, ..., n\}$ при одних и тех же (пока что неизвестных!) параметрах $\theta_0$ и $\theta_1$ получить, скорее всего, не получится, но можно утверждать, что при каждом $i$ справедливо соотношение
+$$
+Y_i = \theta_0 + \theta_1 x_i + \varepsilon_i
+$$
+при одних и тех же параметрах $\theta_0$ и $\theta_1$.
+\begin{remark}
+Отметим в качестве замечания, что конкретные значения $Y_1, Y_2, ..., Y_n$ случайной величины $Y$ вполне разумно обозначать маленькими буквами $y_1, y_2, ..., y_n$. Однако во избежании путаницы с тем, что $Y$ случайна, а $X_1$ -- нет, договоримся в этой лекции и конкретные значения случайной величины $Y$ обозначать заглавными буквами.
+\end{remark}
+
+Итак, сама по себе модель озвучена. Но как же найти оценки параметров $\theta_0$ и $\theta_1$, зная набор данных $(x_1, Y_1), (x_2, Y_2), ..., (x_n, Y_n)$? Ведь не зная параметров, мы не можем решать задачу предсказания (а именно для ее решения все и затевается). 
+
+Для поиска коэффициентов регрессии, мы будем пользоваться методом наименьших квадратов (МНК). Этот метод позволяет найти такие оценки $\widehat \theta_0$ и $\widehat \theta_1$ параметров $\theta_0$ и $\theta_1$, что сумма квадратов ошибок $\varepsilon(\theta_0, \theta_1)$ в наблюдаемых $n$ экспериментах минимальна. Иными словами, минимизируется функция 
+$$
+\varepsilon(\theta_0, \theta_1) = \varepsilon_1^2 + \varepsilon_2^2 + ... + \varepsilon_n^2 = \sum\limits_{i = 1}^n \varepsilon_i^2  = \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_i \right)^2
+$$
+и ищутся аргументы, ее минимизирующие. В итоге решается следующая задача
+$$
+\arg\min_{\theta_0, \theta_1} \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_i \right)^2.
+$$
+\begin{definition}
+Оценкой метода наименьших квадратов для неизвестных параметров $\theta_0$ и $\theta_1$ уравнения регрессии называется набор значений параметров, минимизирующий выражение
+$$
+\varepsilon(\theta_0, \theta_1) = \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_i \right)^2.
+$$
+\end{definition}
+Ну что, идейная сторона вопроса на этом закончена. С технической же точки зрения перед нами функция 
+$$
+\varepsilon(\theta_0, \theta_1) = \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_i \right)^2,
+$$ 
+зависящая от двух переменных $\theta_0$ и $\theta_1$, которую нам требуется минимизировать. Решение задачи минимизации дается следующей теоремой.
+\begin{theorem}
+	Минимум функции 
+$$
+\varepsilon(\theta_0, \theta_1) = \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_i \right)^2
+$$ 
+единственен и достигается при
+$$
+\theta_1 = \frac{\sum\limits_{i = 1}^n (x_i - \overline{X_1})(Y_i - \overline{Y})}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}, \quad \theta_0 = \overline{Y} - \theta_1 \overline{X_1},
+$$
+где $\overline{X_1}$ -- среднее принимаемых переменной $X_1$ значений, то есть
+$$
+\overline{X_1} = \frac{1}{n}\sum\limits_{i = 1}^n x_i,
+$$
+а $\overline{Y}$ -- среднее принимаемых переменной $Y$ значений, то есть
+$$
+\overline{Y} = \frac{1}{n}\sum\limits_{i = 1}^n Y_i.
+$$
+
+\end{theorem}
+\begin{proof}
+Рассматриваемая функция дифференцируемая, а значит необходимым условием экстремума является равенство нулю частных производных этой функции:
+$$
+\begin{cases}
+\frac{\partial \varepsilon(\theta_0, \theta_1)}{\partial \theta_0} = 0\\
+\frac{\partial \varepsilon(\theta_0, \theta_1)}{\partial \theta_1} = 0
+\end{cases} \Leftrightarrow
+\begin{cases}
+-2 \sum\limits_{i = 1}^n\left(Y_i - \theta_0 - \theta_1 x_i \right) = 0 \\
+-2 \sum\limits_{i = 1}^nx_i \left(Y_i - \theta_0 - \theta_1 x_i \right) = 0
+\end{cases}.
+$$
+Решая эту систему (а это -- линейная система из двух уравнений с двумя неизвестными $\theta_0$ и $\theta_1$), находим, что
+$$
+\theta_1 = \frac{\sum\limits_{i = 1}^n (x_i - \overline{X_1})(Y_i - \overline{Y})}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}, \quad \theta_0 = \overline{Y} - \theta_1 \overline{X_1}.
+$$
+Конечно, назвать найденные значения $\theta_0$ и $\theta_1$ оценками можно лишь после того, как мы и правда убедимся, что полученная точка -- точка минимума. Это можно сделать, используя какое-нибудь достаточное условие экстремума функции двух переменных, а можно и ограничиться следующим соображением: функция $\varepsilon(\theta_0, \theta_1)$ выпукла вниз, а значит найденная точка, подозрительная на экстремум, и правда является точкой минимума. 
+\end{proof}
+Теперь можно написать, что 
+$$
+\widehat{\theta_1} = \frac{\sum\limits_{i = 1}^n (x_i - \overline{X_1})(Y_i - \overline{Y})}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}, \quad \widehat{\theta_0} = \overline{Y} - \theta_1 \overline{X_1},
+$$
+где
+$$
+\overline{X_1} = \frac{1}{n}\sum\limits_{i = 1}^n x_i, \quad \overline{Y} = \frac{1}{n}\sum\limits_{i = 1}^n Y_i.
+$$
+Итак, на основе данных по мобильным телефонам, получаем значения $\widehat{\theta_0} \approx 4.88$, $\widehat{\theta_1} \approx 0.30$. В итоге, функция  
+$$
+f(X_1) = 4.88 + 0.30 X_1
+$$
+и есть искомая линия линейной регрессии. Построим ее график, он изображен на рисунке \ref{mobiles_regression} синим цветом.
+
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{mobiles_regression.png}
+	\caption{Зависимость объема продаж мобильных телефонов от затрат на рекламу и регрессия}
+		\label{mobiles_regression}
+\end{figure}
+
+Как видно из графика, полученная нами модель действительно «неплохо» приближает изображенные данные (ну, строго говоря, что считать критерием плохо или неплохо мы обсудим чуть позже, опять же вернувшись к этим примерам). Кроме того, если провести вертикальные зеленые (параллельные оси $Oy$) линии от красных точек до синей прямой, то мы получим величины ошибок $\varepsilon_i$ (сумму квадратов которых, мы минимизировали), которые показывают отклонение нашей модели от реальных данных, рисунок \ref{mobiles_regression_lines}.
+
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{mobiles_regression_lines.png}
+	\caption{Зависимость объема продаж мобильных телефонов от затрат на рекламу, регрессия и ошибки}
+		\label{mobiles_regression_lines}
+\end{figure}
+
+На основе данных по продажам самолетов мы получаем значения $\widehat{\theta_0} \approx 5.13$ и $\widehat{\theta_1} \approx 1.34$. Значит, функция 
+$$
+f(X_1) = 5.13 + 1.34 X_1
+$$
+и есть искомая линия линейной регрессии. Построим ее график, он изображен на рисунке \ref{planes_regression} синим цветом. Детальное обсуждение точности данной модели, как и модели, полученной ранее, проведем чуть позже.
+
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{planes_regression.png}
+	\caption{Зависимость объема продаж самолетов от затрат на рекламу и регрессия}
+		\label{planes_regression}
+\end{figure}
+
+В этого пункта, еще раз подчеркнем, что, найдя оценки $\widehat{\theta_0}$ и $\widehat{\theta_1}$, предсказание ищется, используя уравнение регрессии
+$$
+Y = \widehat{\theta_0} + \widehat{\theta_1}X_1.
+$$
+Например модель, построенная для мобильных телефонов, с уравнением
+$$
+Y = 4.88 + 0.30X_1
+$$
+при затратах на рекламу в $150$ тысяч долларов дает предсказание по объему продаж в 
+$$
+Y = 4.88 + 0.30 \cdot 150 = 49.88
+$$
+тысяч единиц. 
+
+\subsection{Пример: затраты времени на покупки}
+Чтобы формулы не казались пугающими, а все увиденное не было чересчур абстрактным, покажем расчеты на конкретном не объемном примере. Пусть, например, имеются данные о том, сколько минут человек находится в продуктовом супермаркете в зависимости от количества приобретаемых им товаров. Данные представим в виде таблицы.
+
+$$
+\begin{tabular}{|c|c|c|}
+\hline
+\text{№ наблюдения} & \text{Количество выбранных товаров} & \text{Время в магазине (мин.)} \\
+\hline
+1 & 10 & 15 \\
+\hline
+2 & 5 & 12 \\
+\hline
+3 & 12 & 18 \\
+\hline
+4 & 25 & 30 \\
+\hline
+5 & 1 & 3 \\
+\hline
+6 & 18 & 20 \\
+\hline
+7 & 11 & 14 \\
+\hline
+8 & 7 & 10 \\
+\hline
+9 & 19 & 20 \\
+\hline
+10 & 15 & 13 \\
+\hline
+\end{tabular}
+$$
+Предположим, что вам нужно сделать некоторое количество покупок, но вы ограничены во времени. Можно ли спрогнозировать, сколько вам понадобится времени для совершения того или иного количества покупок, опираясь на данные предыдущих походов в магазин? Для перехода к моделированию определим, что является известной переменной, а что откликом. В качестве известной переменной $X_1$ выберем количество товаров, которое купил человек, а в качестве отклика $Y$ – время, проведенное в магазине. Значит, получаем следующий набор $(x_1, Y_1), \ (x_2, Y_2), \ \ldots, (x_{10}, Y_{10})$ пар исходных данных (для удобства приведенных в таблице):
+
+$$
+\begin{tabular}{|c|c|c|}
+\hline
+\text{№ наблюдения} & \text{Количество выбранных товаров} & \text{Время в магазине (мин.)} \\
+\hline
+1 & $x_1 = 10$ & $Y_1 = 15$\\
+\hline
+2 & $x_2 = 5$ & $Y_2 = 12$ \\
+\hline
+3 & $x_3 = 12$ & $Y_3 = 18$ \\
+\hline
+4 & $x_4 = 25$ & $Y_4 = 30$ \\
+\hline
+5 & $x_5 = 1$ & $Y_5 = 3$ \\
+\hline
+6 & $x_6 = 18$ & $Y_6 = 20$ \\
+\hline
+7 & $x_7 = 11$ & $Y_7 = 14$ \\
+\hline
+8 & $x_8 = 7$ & $Y_8 = 10$ \\
+\hline
+9 & $x_9 = 19$ & $Y_9 = 20$ \\
+\hline
+10 & $x_{10} = 15$ & $Y_{10} = 13$ \\
+\hline
+\end{tabular}
+$$
+
+Для наглядной иллюстрации изобразим эти данные на рисунке \ref{example_market}. По горизонтальной оси отложены иксы, а по вертикальной -- игреки.
+
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_market.png}
+	\caption{Зависимость времени, проведенного в магазине, от количества выбранных товаров}
+		\label{example_market}
+\end{figure}
+
+\newpage
+Так как в нашем случае $n = 10$, то формулы для $\widehat{\theta_0}$ и $\widehat{\theta_1}$ примут следующий вид:
+$$
+\widehat{\theta_1} = \frac{\sum\limits_{i = 1}^{10} (x_i - \overline{X_1})(Y_i - \overline{Y})}{\sum\limits_{i = 1}^{10} (x_i - \overline{X_1})^2}, \quad \widehat{\theta_0} = \overline{Y} - \theta_1 \overline{X_1},
+$$
+где
+$$
+\overline{X_1} = \frac{1}{10}\sum\limits_{i = 1}^{10} x_i, \quad \overline{Y} = \frac{1}{10}\sum\limits_{i = 1}^{10} Y_i.
+$$
+Начнем  с вычисления последних, итак
+$$
+\overline{X_1} = \frac{1}{10} \left(10 + 5 + 12 + 25 + 1 + 18 + 11 + 7 + 19 + 15 \right) = \frac{123}{10} = 12.3,
+$$
+$$
+\overline{Y} = \frac{1}{10} \left(15 + 12 + 18 + 30 + 3 + 20 + 14 + 10 + 20 + 13 \right) = \frac{155}{10} = 15.5.
+$$
+Теперь мы можем вычислить $\widehat{\theta_1}$:
+$$
+\widehat{\theta_1} = \frac{(x_1 - \overline{X_1})(Y_1 - \overline{Y}) + (x_2 - \overline{X_1})(Y_2 - \overline{Y}) + ... + (x_{10} - \overline{X_1})(Y_{10} - \overline{Y})}{(x_1 - \overline{X_1})^2 + (x_2 - \overline{X_1})^2+ ... + (x_{10} - \overline{X_1})^2} = 
+$$
+$$
+= \frac{(10 - 12.3)(15 - 15.5) + (5 - 12.3)(12 - 15.5) + ... + (15 - 12.3)(13 - 15.5)}{(10 - 12.3)^2 + (5 - 12.3)^2 + ... + (15 - 12.3)^2} \approx 0.93.
+$$
+Ну а тогда 
+$$
+\widehat{\theta_0} \approx 15.5 - 0.93 \cdot 12.3 \approx 4.06.
+$$
+В реальных подсчетах значения лучше не округлять, и подставлять для расчета $\widehat{\theta_0}$ значение $\widehat{\theta_1}$ с как можно большим числом знаков после запятой. Мы округлили $\widehat{\theta_1}$ и нашли приближенное значение $\widehat{\theta_0}$ для наглядности.
+
+Итак, уравнение линейной регрессии имеет следующий вид:
+$$
+Y = 4.06 + 0.93X_1.
+$$
+Построим получившуюся прямую, результат можно видеть на рисунке \ref{example_market_regression}.
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_market_regression.png}
+	\caption{Зависимость времени, проведенного в магазине, от количества выбранных товаров и регрессия}
+		\label{example_market_regression}
+\end{figure}
+Вернемся к задаче предсказания. Ответим на вопрос: сколько времени займет поход в магазин, если мы хотим приобрести, например, $27$ товаров? Для прогноза достаточно вычислить значение функции $Y = 4.06 + 0.93X_1$ при $X_1 = 27$, то есть
+$$
+4.06 + 0.93 \cdot 27 = 29.17,
+$$
+а значит потребуется чуть больше, чем $29$ минут. Иллюстрация прогноза приведена на рисунке \ref{example_market_regression_prediction}.
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_market_regression_prediction.png}
+	\caption{Зависимость времени, проведенного в магазине, от количества выбранных товаров,  регрессия и предсказание}
+		\label{example_market_regression_prediction}
+\end{figure}
+\section{Некоторые статистические характеристики параметров простейшей линейной регрессии}
+В предыдущем пункте мы решили задачу построения регрессии больше на эвристическом уровне, ведь мы не объяснили, во-первых, почему описанная схема и правда дает хорошую модель, и, в частности, почему применяется метод наименьших квадратов. Во-вторых, за кадром остались рамки применимости модели, в частности вопрос: а что это за случайные ошибки $\varepsilon$, неужели они могут быть любыми? В этом пункте мы подробно обсудим математические детали построенной модели.
+\subsection{Параметры $\theta_0$ и $\theta_1$ как случайные величины}
+Напомним предпосылки задачи. Проведя $n$ экспериментов, в которых величина $X_1$ приняла значения $x_1, x_2, ..., x_n$ (среди которых хотя бы два различны), мы наблюдаем $n$ значений $Y_1, Y_2, ..., Y_n$ нашей случайной величины $Y$. Так как в результате измерений в эксперименте возникали случайные ошибки, то мы предполагаем, что при каждом $i$ справедливо соотношение
+$$
+Y_i = \theta_0 + \theta_1 x_i + \varepsilon_i
+$$
+при одних и тех же параметрах $\theta_0$ и $\theta_1$.
+
+В этом разделе мы будем исходить из следующих важных предположений (первые три из которых часто называют условиями Гаусса-Маркова):
+\begin{enumerate}
+	\item Случайные величины (ошибки) $\varepsilon_1, \varepsilon_2, ..., \varepsilon_n$ независимы и одинаково распределены;
+	\item Ошибки не носят систематического характера, то есть $\mathsf E \varepsilon_i = 0$, $i \in \{1, 2, ..., n\}$;
+	\item Дисперсии рошибок одинаковы, то есть $\mathsf D \varepsilon_i = \sigma^2 > 0$, $i \in \{1, 2, ..., n\}$ (гомоскедастичность);
+	\item $\varepsilon_i \sim \mathsf N_{0, \sigma^2}$.
+\end{enumerate}
+Отметим, что даже при таких <<жестких>> предположениях о распределении случайных ошибок, набор значений $Y_1, Y_2, ..., Y_n$ случайной величины $Y$ не является выборкой в принятом ранее в статистике смысле. Ведь случайные величины $Y_i$ не являются одинаково распределенными, так как, например, их математические ожидания различны, ведь 
+$$
+\mathsf E Y_i = \mathsf E\left(\theta_0 + \theta_1 x_i + \varepsilon_i \right) = \theta_0 + \theta_1 x_i,
+$$
+где последние значения, вообще говоря, не одинаковы.
+
+Теперь мы готовы изучить основные свойства оценок, полученных методом наименьших квадратов. Напомним аналитические выражения для них:
+$$
+\widehat \theta_1 = \frac{\sum\limits_{i = 1}^n (x_i - \overline{X_1})(Y_i - \overline{Y})}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}, \quad \widehat \theta_0 = \overline{Y} - \theta_1 \overline{X_1},
+$$
+$$
+\overline{X_1} = \frac{1}{n}\sum\limits_{i = 1}^n x_i, \quad \overline{Y} = \frac{1}{n}\sum\limits_{i = 1}^n Y_i.
+$$
+Для начала оказывается, что оценки, полученные методом наименьших квадратов, в случае выполнения написанных выше четырех условий совпадают с оценками метода максимального правдоподобия.
+\begin{theorem}[О совпадении МНК и ММП оценок]
+В предположениях 1-4, сформулированных выше, оценки $\widehat \theta_0$ и $\widehat \theta_1$ являются оценками максимального правдоподобия параметров $\theta_0$ и $\theta_1$.	
+\end{theorem}
+\begin{proof}
+	Применим метод максимального правдоподобия. Несмотря на то, что $Y_1, Y_2, ..., Y_n$ -- не выборка в привычном смысле, в силу независимости $Y_i$ сам метод, как и его реализация, остаются прежними. Так как 
+$$
+Y_i \sim \mathsf N_{\theta_0 + \theta_1x_i, \sigma^2},
+$$ 
+то функция правдоподобия имеет следующий вид
+$$
+f_{\theta}(\vec{Y}) = f_{\theta}(Y_1, Y_2, ..., Y_n) = \frac{1}{(\sqrt{2\pi}\sigma)^n}e^{-\frac{\sum\limits_{i=1}^n(Y_i - \theta_0-\theta_1x_i)^2}{2\sigma^2}} = (2\pi\sigma^2)^{-n/2}e^{-\frac{\varepsilon(\theta_0, \theta_1)}{2\sigma^2}},
+$$ 
+где 
+$$
+\varepsilon(\theta_0, \theta_1) = \sum\limits_{i=1}^n(Y_i - \theta_0-\theta_1x_i)^2.
+$$
+Ясно, что максимум функции правдоподобия достигается в случае, когда достигается минимум функции $\varepsilon(\theta_0, \theta_1)$, то есть мы приходим к задаче
+$$
+\arg\min_{\theta_0, \theta_1} \varepsilon(\theta_0, \theta_1) = \arg\min_{\theta_0, \theta_1} \sum\limits_{i=1}^n(Y_i - \theta_0-\theta_1x_i)^2,
+$$
+что вторит решаемой задаче в методе наименьших квадратов.
+\end{proof}
+\begin{remark}
+Заметим, что параметр $\sigma^2$ обычно является неизвестным. Так как выборка $Y_1, Y_2, ..., Y_n$ -- не выборка в классическом смысле, то в качестве его оценки использовать оценку $S^2(Y)$ или $S_0^2(Y)$, вообще говоря, нельзя.
+\end{remark}
+\begin{corollary}
+Оценкой метода максимального правдоподобия неизвестного параметра $\sigma^2$ является следующая случайная величина:
+$$
+\widehat {\sigma^2} = \frac{1}{n}\sum\limits_{i = 1}^n (Y_i - \theta_0 - \theta_1 x_i)^2 = \frac{1}{n}\sum\limits_{i = 1}^n \varepsilon_i^2.
+$$	
+\end{corollary}
+\begin{proof}
+	Как уже было получено ранее,
+$$
+f_{\theta, \sigma^2}(\vec{Y}) = f_{\theta, \sigma^2}(Y_1, Y_2, ..., Y_n) = \frac{1}{(\sqrt{2\pi}\sigma)^n}e^{-\frac{\sum\limits_{i=1}^n(Y_i - \theta_0-\theta_1x_i)^2}{2\sigma^2}}.
+$$
+Тогда логарифмическая функция правдоподобия перепишется, как
+$$
+L_{\theta,\sigma^2}(\vec{Y}) = -\frac{n}{2}\left(\ln 2\pi + \ln \sigma^2\right) - \frac{\sum\limits_{i=1}^n(Y_i - \theta_0-\theta_1x_i)^2}{2\sigma^2}.
+$$
+$$
+\frac{\partial L_{\theta,\sigma^2}(\vec{Y})}{\partial \sigma^2} = -\frac{n}{2}\cdot \frac{1}{\sigma^2} + \frac{\sum\limits_{i=1}^n(Y_i - \theta_0-\theta_1x_i)^2}{2\sigma^4}.
+$$
+Приравняв последнее выражение к нулю и решив полученное уравнение, получим, что
+$$
+\sigma^2 = \frac{\sum\limits_{i = 1}^n (Y_i - \theta_0 - \theta_1 x_i)^2}{n}.
+$$
+С помощью достаточного условия экстремума можно установить, что полученная точка является точкой максимума, а значит
+$$
+\widehat {\sigma^2} = \frac{\sum\limits_{i = 1}^n (Y_i - \theta_0 - \theta_1 x_i)^2}{n}.
+$$
+\end{proof} 
+\begin{remark}
+Ясно, что в случае, когда $\theta_0$ и $\theta_1$ неизвестны, оценка переписывается, как
+$$
+\widehat {\sigma^2} = \frac{1}{n}\sum\limits_{i = 1}^n(Y_i - \widehat{\theta_0} - \widehat{\theta_1} x_i)^2
+$$
+\end{remark}
+
+Теперь рассмотрим свойства оценок $\widehat \theta_0$ и $\widehat \theta_1$. Полученные ниже факты помогут нам в следующем пункте при построении доверительных интервалов и при проверке гипотез относительно параметров модели. Начнем с $\widehat \theta_0$.
+\begin{lemma}[О свойствах оценки $\widehat \theta_1$]
+	В предположениях условий Гаусса-Маркова, оценка $\widehat \theta_1$ обладает следующими свойствами:
+	\begin{enumerate}
+	\item Она является несмещенной оценкой параметра $\theta_1$;
+	\item Она является эффективной в классе линейных несмещенных оценок;
+	\item Ее дисперсия равна 
+	$$
+	\mathsf D \widehat \theta_1 = \frac{\sigma^2}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}.
+	$$
+	\item В предположении, что справедливо и четвертое условие, то есть что $\varepsilon_i \sim \mathsf N_{0, \sigma^2}$, она имеет нормальное распределение с параметрами $\theta_1$ и $\mathsf D \widehat \theta_1$, то есть
+	$$
+	\widehat \theta_1 \sim \mathsf N_{\theta_1, \mathsf D \widehat \theta_1}.
+	$$
+	\end{enumerate}
+\end{lemma}
+Отдельно поясним второе свойство. Оно означает, что ошибка $\mathsf{MSE}$ в классе несмещенных линейных оценок минимальна именно на оценках, полученных с помощью метода наименьших квадратов. Так как
+$$
+\mathsf{MSE} = \mathsf E ||\theta - \widehat \theta||^2 = \mathsf D \widehat \theta + (\mathsf E \widehat \theta - \theta)^2,
+$$
+а последнее слагаемое для $\widehat \theta_1$, в силу несмещенности, равно нулю, то минимальность $\mathsf{MSE}$ -- суть минимальность дисперсии $\mathsf D \widehat{\theta}$ оценки $\widehat \theta$. Минимальность дисперсии обеспечивает и минимальность <<разброса>> оценок от истинного значения параметра.
+\begin{proof}
+1. Пользуясь свойством линейности математического ожидания, получим
+$$
+\mathsf E \widehat \theta_1 = \frac{1}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}\sum\limits_{i = 1}^n(x_i - \overline{X_1})(\mathsf E Y_i - \mathsf E \overline{Y}).
+$$	
+Так как $\mathsf E \varepsilon_i = 0$, то
+$$
+\mathsf E Y_i = \mathsf E \left(\theta_0 + \theta_1 x_i + \varepsilon_i\right) = \theta_0 + \theta_1 x_i,
+$$
+а значит
+$$
+\mathsf E \overline{Y} = \frac{1}{n}\sum\limits_{i = 1}^n \mathsf E Y_i = \frac{1}{n}\sum\limits_{i = 1}^n \left(\theta_0 + \theta_1 x_i \right) = \theta_0 + \theta_1 \overline{X_1}.
+$$
+Тогда
+$$
+\mathsf E Y_i - \mathsf E \overline{Y} = \theta_1 (x_i - \overline{X_1})
+$$
+и, подставляя это в выражение для $\mathsf E \widehat \theta_1$, получим
+$$
+\mathsf E \widehat \theta_1 = \frac{1}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}\sum\limits_{i = 1}^n \theta_1(x_i - \overline{X_1})^2 = \theta_1.
+$$
+2. Этот пункт в общем случае мы доказывать не будем. Его частный случай следует из свойств оценок метода максимального правдоподобия и предыдущей теоремы.\\
+3. Так как выражение для $\widehat \theta_1$ может быть переписано, как
+$$
+\widehat \theta_1 = \frac{1}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}\left(\sum\limits_{i = 1}^n(x_i - \overline{X_1})Y_i - \sum\limits_{i = 1}^n(x_i - \overline{X_1})\overline{Y}\right),
+$$
+и так как
+$$
+\sum\limits_{i = 1}^n(x_i - \overline{X_1})\overline{Y} = \overline{Y}\left(\sum\limits_{i = 1}^n x_i - n \overline{X}\right) = 0, 
+$$
+то достаточно исследовать 
+$$
+\widehat \theta_1 = \frac{1}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}\sum\limits_{i = 1}^n(x_i - \overline{X_1})Y_i.
+$$
+Пользуясь независимостью ошибок и свойствами дисперсии, получим
+$$
+\mathsf D \widehat \theta_1 = \frac{1}{\left(\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2\right)^2}\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2 \mathsf D Y_i.
+$$
+Так как
+$$
+\mathsf D Y_i = \mathsf D \left(\theta_0 + \theta_1 x_i + \varepsilon_i \right) = \mathsf D \varepsilon_i = \sigma^2,
+$$
+то
+$$
+\mathsf D \widehat \theta_1 = \frac{\sigma^2}{\left(\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2\right)^2}\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2 = \frac{\sigma^2}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}.
+$$
+4. Это свойство следует из того, что сумма независимых случайных величин, имеющих нормальное распределение, имеет нормальное распределение, параметры которого вычислены в пунктах 1 и 3.\\
+\end{proof}
+
+\begin{lemma}[О свойствах оценки $\widehat \theta_0$]
+	В предположениях условий Гаусса-Маркова, оценка $\widehat \theta_0$ обладает следующими свойствами:
+	\begin{enumerate}
+	\item Она является несмещенной оценкой параметра $\theta_0$;
+	\item Она является эффективной в классе линейных несмещенных оценок;
+	\item Ее дисперсия равна 
+	$$
+	\mathsf D \widehat \theta_0 = \frac{\sigma^2}{n}.
+	$$
+	\item В предположении, что справедливо и четвертое условие, то есть что $\varepsilon_i \sim \mathsf N_{0, \sigma^2}$, она имеет нормальное распределение с параметрами $\theta_0$ и $\mathsf D \widehat \theta_0$, то есть
+	$$
+	\widehat \theta_0 \sim \mathsf N_{\theta_0, \mathsf D \widehat \theta_0}.
+	$$
+	\item В предположении, что справедливо и четвертое условие, то есть что $\varepsilon_i \sim \mathsf N_{0, \sigma^2}$, она является оценкой максимального правдоподобия параметра $\theta_0$.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+1. Из свойства линейнойсти математического ожидания, получим
+$$
+\mathsf E \widehat{\theta_0} = \mathsf E\left(\overline{Y} - \theta_1 \overline{X_1} \right) = \mathsf E \overline{Y} - \theta_1 \overline{X_1} = \frac{1}{n}\sum\limits_{i = 1}^n \left(\theta_0 + \theta_1 x_i \right) - \theta_1 \overline{X_1} = 
+$$
+$$
+= \theta_0 + \theta_1 \overline{X_1} - \theta_1 \overline{X_1} = \theta_0.
+$$
+2. Этот пункт в общем случае мы доказывать не будем. Его частный случай следует из свойств оценок метода максимального правдоподобия и теоремы о связи оценок МНК и ММП.\\
+3.  Используя свойства дисперсии, получим
+$$
+\mathsf D \widehat {\theta_0} = \mathsf D (\overline{Y} - \theta_1 \overline{X_1}) = \mathsf D \overline{Y} = \frac{1}{n^2}\sum\limits_{i = 1}^n \mathsf D Y_i.
+$$	
+Так как 
+$$
+\mathsf D Y_i = \mathsf D(\theta_0 + \theta_1 x_i + \varepsilon_i)= \mathsf D \varepsilon_i = \sigma^2,
+$$
+то
+$$
+\mathsf D \widehat{\theta_0} = \frac{n \sigma^2}{n^2} = \frac{\sigma^2}{n}.
+$$
+4. Это свойство следует из того, что сумма независимых нормально распределенных случайных величин имеет нормальное распределение, и из вычислений в пунктах 1 и 3.
+\end{proof}
+\begin{remark}
+В последней теореме вывод дисперсии оценки $\widehat {\theta_0}$ существенным образом опирается на то, что $\theta_1$ -- известное число. Если же $\theta_1$ оценивается при помощи $\widehat{\theta_1}$, то вычисления становятся немного сложнее и приводят к следующему выражению для дисперсии
+$$
+\mathsf D \widehat{\theta_0} = \mathsf D \overline{Y} + \mathsf D \widehat{\theta_1} \cdot \overline{X_1}^2,
+$$
+откуда
+$$
+\mathsf D \widehat{\theta_0} = \frac{\sigma^2}{n} + \frac{\sigma^2}{\sum\limits_{i = 1}^n(x_i - \overline{X_1})^2}\overline{X_1}^2 = \sigma^2\left(\frac{1}{n} + \frac{\overline{X_1}^2}{\sum\limits_{i = 1}^n(x_i - \overline{X_1})^2}\right)
+$$
+\end{remark}
+
+\subsection{Построение доверительных интервалов для коэффициентов регрессии}
+Итак, перед тем как сформулировать основную теорему о доверительных интервалах, сначала вернемся к оценке неизвестного параметра $\sigma^2$. Напомним, что согласно ММП, она имеет вид
+$$
+\widehat{\sigma^2} = \frac{1}{n}\sum\limits_{i = 1}^n(Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2.
+$$
+\begin{remark}
+Можно показать, что в предположении условий 1-4, обсужденных ранее,
+$$
+\frac{n}{\sigma^2}\widehat{\sigma^2} \sim \chi_{n-2}^2.
+$$
+По сути дела, $2$ степени свободы <<забираются>> из-за того, что мы нее знаем ни параметр $\theta_0$, ни параметр $\theta_1$, а лишь оцениваем их. Пользуясь этим, согласно свойству линейности математического ожидания и согласно тому, что математическое ожидание случайной величины, имеющей распределение хи-квадрат с $(n-2)$ степенями свободы, равно $(n - 2)$, получаем
+$$
+\mathsf E \left( \frac{n}{\sigma^2}\widehat{\sigma^2} \right) = \frac{n}{\sigma^2}\mathsf E \widehat{\sigma^2}  = (n-2).
+$$
+А тогда
+$$
+\mathsf E \widehat{\sigma^2} = \frac{n - 2}{n}\sigma^2,
+$$
+и полученная нами оценка $\widehat{\sigma^2}$ является смещенной, но асимптотически несмещенной, ведь.
+$$
+\lim\limits_{n \to + \infty} \frac{n - 2}{n} = 1.
+$$ 
+Несмещенная же оценка получается так:
+$$
+\widehat{\sigma^2_0} = \frac{n}{n - 2} \widehat{\sigma^2} = \frac{n}{n - 2} \cdot \frac{\sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2}{n} = \frac{1}{n - 2} \sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2.
+$$
+\end{remark}
+Так как зачастую истинное значение параметра $\sigma^2$ неизвестно, то его приходится оценивать, а значит приходится оценивать и дисперсии оценок $\widehat{\theta_0}$ и $\widehat{\theta_1}$, полученных ранее. Итак, оценим <<разброс>> среди возможных оценок $\widehat{\theta_0}$ и $\widehat{\theta_1}$. 
+\begin{definition}
+Величины 
+$$
+\mathsf{SE}(\widehat{\theta_0}) = \sqrt{\frac{\sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2}{n - 2}}\cdot \sqrt{\frac{1}{n} + \frac{\overline{X_1}^2}{\sum\limits_{i = 1}^n \left(x_i - \overline{X_1} \right)^2}},
+$$
+$$
+\mathsf{SE}(\widehat{\theta_1}) = \sqrt{\frac{\sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2}{n - 2}}\cdot \sqrt{\frac{1}{\sum\limits_{i = 1}^n \left(x_i - \overline{X_1} \right)^2}}
+$$	
+называются стандартными ошибками (standard error) оценок $\widehat{\theta_0}$ и $\widehat{\theta_1}$, соответственно.
+\end{definition}
+\begin{remark}
+Полезно понимать, откуда получаются и что обозначают только что введенные стандартные ошибки. Так как
+$$
+\mathsf D \widehat{\theta_0} = \sigma^2\left(\frac{1}{n} + \frac{\overline{X_1}^2}{\sum\limits_{i = 1}^n(x_i - \overline{X_1})^2}\right),
+$$
+и 
+$$
+\mathsf D \widehat{\theta_1} = \frac{\sigma^2}{\sum\limits_{i = 1}^n(x_i - \overline{X_1})^2},
+$$
+то введенные стандартные ошибки есть не что иное, как оценки среднеквадратических отклонений $\widehat {\theta_0}$ и $\widehat {\theta_1}$ при замене $\sigma^2$ на ее несмещенную оценку, полученную ранее, то есть на оценку
+$$
+\widehat{\sigma^2_0} = \frac{1}{n - 2} \sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2.
+$$ 
+\end{remark}
+На основе стандартных ошибок можно построить так называемый доверительный интервал. Напомним определение.
+\begin{definition}
+Пусть $0 < \varepsilon < 1$. Доверительный интервал $\left( \theta^-, \ \theta^+ \right)$ уровня доверия $1 - \varepsilon$ -- это интервал, в который с вероятностью $1 - \varepsilon$ попадет реальное значение параметра. 
+\end{definition}
+На практике часто рассматривают значения $\varepsilon = 0.1$, $\varepsilon = 0.05$ или $\varepsilon = 0.01$. 
+\begin{theorem}[Доверительные интервалы для $\theta_0$ и $\theta_1$]
+	В предположении условий 1 - 4, доверительный интервал уровня доверия $(1 - \varepsilon)$ для параметра $\theta_0$ -- это интервал
+$$
+\left(\widehat{\theta_0} - t_{1 - \varepsilon/2} \cdot \mathsf{SE}(\widehat{\theta_0}), \ \widehat{\theta_0} + t_{1 - \varepsilon/2}  \cdot \mathsf{SE}(\widehat{\theta_0}) \right),
+$$
+где $t_{1 - \varepsilon/2}$ --  это $(1 - \varepsilon/2)$ квантиль распределения Стьюдента с $(n - 2)$ степенями свободы.
+
+Аналогично, доверительный интервал уровня доверия $(1 - \varepsilon)$ для параметра $\theta_1$ -- это интервал
+$$
+\left(\widehat{\theta_1} - t_{1 - \varepsilon/2}  \cdot \mathsf{SE}(\widehat{\theta_1}), \ \widehat{\theta_1} + t_{1 - \varepsilon/2}  \cdot \mathsf{SE}(\widehat{\theta_1}) \right),
+$$
+где $t_{1 - \varepsilon/2}$ -- $(1 - \varepsilon/2)$ квантиль распределения Стьюдента с $(n - 2)$ степенями свободы.
+\end{theorem}
+\begin{proof}
+	Докажем, например, второе соотношение. Первое получается аналогичным образом. Как мы знаем (из леммы о свойствах оценки $\widehat {\theta_1}$),
+$$
+\widehat{\theta_1} \sim \mathsf N_{\theta_1, \frac{\sigma^2}{\sum\limits_{i = 1}^{n} (x_i - \overline{X_1})^2}}.
+$$
+Тогда, используя свойства линейных преобразований,
+$$
+\frac{\theta_1 - \widehat{\theta_1}}{\sqrt{\frac{\sigma^2}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}}} \sim \mathsf N_{0, 1}.
+$$
+Кроме того, согласно замечанию в начале данного пункта,
+$$
+\frac{n \widehat{\sigma^2}}{\sigma^2} \sim \chi_{n-2}^2.
+$$
+Тогда, в силу независимости, случайная величина
+$$
+t_{n - 2} = \left(\frac{\theta_1 - \widehat{\theta_1}}{\sqrt{\frac{\sigma^2}{\sum\limits_{i = 1}^n (x_i - \overline{X_1})^2}}}\right):\left(\sqrt{\frac{n \widehat{\sigma^2}}{\sigma^2(n-2)}}\right) \sim \mathsf T_{n - 2}
+$$
+имеет распределение Стьюдента с $(n-2)$-мя степенями свободы. Последняя же эквивалентным образом переписывается в виде
+$$
+t_{n - 2} = \frac{\theta_1 - \widehat{\theta_1}}{\mathsf{SE}(\widehat{\theta_1})}.
+$$
+Дальнейшее построение доверительного интервала стандартно. 
+\end{proof}
+\subsection{Немного об интерпретации доверительных интервалов}
+Возвратимся теперь к примерам, касающимся продаж телефонов и самолетов, с которых мы начали данную лекцию.
+
+В примере с мобильными телефонами, доверительный интервал $\left(\theta_0^-, \ \theta_0^+ \right)$ для $\theta_0$ при $\varepsilon = 0.1$ имеет вид
+$$
+\left( \theta_0^-, \ \theta_0^+ \right) = \left(3.88, \ 5.87 \right),
+$$
+а для $\theta_1$ имеет вид
+$$
+\left( \theta_1^-, \ \theta_1^+ \right) = \left(0.28, \ 0.31 \right).
+$$
+Подробный пример расчета мы увидим чуть позже, а сейчас давайте вдумаемся в смысл полученных интервалов. Напомним для наглядности, что уравнение регрессии таково:
+$$
+Y = \theta_0 + \theta_1 X_1.
+$$
+Итак, исходя из расчетов, можно сделать вывод, что при отсутствии расходов на рекламу (то есть при $X_1 = 0$) продажи, в среднем, упадут до $3.88 - 5.87$ тысяч единиц (так как прогнозируемое значение $Y = \theta_0$). При этом, за каждую потраченную на рекламу тысячу долларов объем продаж в среднем увеличится на $0.28 - 0.31$ тысяч единиц.
+
+В примере с самолетами, доверительный интервал уровня доверия $0.9$ для $\theta_0$ имеет вид
+$$
+\left( \theta_0^-, \ \theta_0^+ \right) = (4.73, \ 5.52)
+$$
+а для $\theta_1$ имеет вид
+$$
+\left( \theta_1^-, \ \theta_1^+ \right) = (1.12, \ 1.57).
+$$
+Проанализировав эти результаты, можно сделать вывод, что при отсутствии рекламы продажи, в среднем, упадут до $4.73 - 5.52$ тысяч единиц. При этом за каждую потраченную на рекламу сотню тысяч долларов объем продаж в среднем увеличится на $1.12 - 1.57$ тысячу единиц.
+\subsection{Доверительные интервалы для примера}
+Вернемся к нашему примеру со временем, проведенном в магазине, и вычислим доверительные интервалы для параметров модели. Запишем формулы в случае десяти исходных данных:
+$$
+\mathsf{SE}(\widehat{\theta_0}) = \sqrt{\frac{\sum\limits_{i = 1}^{10} (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2}{10 - 2}}\cdot \sqrt{\frac{1}{10} + \frac{\overline{X_1}^2}{\sum\limits_{i = 1}^{10} \left(x_i - \overline{X_1} \right)^2}},
+$$
+$$
+\mathsf{SE}(\widehat{\theta_1}) = \sqrt{\frac{\sum\limits_{i = 1}^{10} (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2}{10 - 2}}\cdot \sqrt{\frac{1}{\sum\limits_{i = 1}^{10} \left(x_i - \overline{X_1} \right)^2}},
+$$
+$$
+\overline{X_1} = \frac{1}{10}\sum\limits_{i = 1}^{10} x_i.
+$$
+Опишем, как находить $t_{1 - \varepsilon/2}$ из формулы для доверительного интервала. Итак, у нас $n = 10$, то есть десять степеней свободы. Пусть $\varepsilon = 0.1$, тогда $1 - \varepsilon/2 = 0.95$, $n - 2 = 8$, значит в таблице, которую можно найти в дополнительных материалах, находим значение на пересечении восьмой строки и столбца, соответствующего вероятности $0.95$. В нашем случае получаем $t_{0.95} \approx 1.86$. Так как $\mathsf{SE}(\widehat{\theta_0}) = 0.91$ и $\mathsf{SE}(\widehat{\theta_1}) = 0.13$, то
+$$
+\left(\theta_0^-, \ \theta_0^+ \right) = \left( 2.37, \ 5.75 \right)
+$$
+и 
+$$
+\left(\theta_1^-, \ \theta_1^+ \right) = \left(0.69, \ 1.17 \right).
+$$
+Какой же можно сделать вывод из проделанных расчетов? Рассмотрим сначала второй интервал. В среднем, увеличение количества товаров на один, в $90 \%$ случаев (ведь мы взяли $\varepsilon = 0.1$, а значит вероятность $1 - \varepsilon = 0.9$) увеличивает время пребывания в магазине от $0.69$ минут до $1.17$ минут. Первый же интервал показывает, что, проведя в магазине ноль минут, можно в среднем купить $3-4$ товара. Такая аномалия обусловлена как ошибкой в модели (зависимость не абсолютно линейная), так и маленьким количеством реальных данных. Если предположить, что мы проводим в магазине хотя бы одну минуту, то аномалия пропадает.
+
+\subsection{Проверка гипотез}
+Стандартные ошибки также используются в так называемой задаче проверки гипотез. Одна из самых часто проверяемых гипотез -- так называемая гипотеза статистической значимости параметра $\widehat{\theta_1}$, формулируется следующим образом:
+$$
+\mathsf H_0 : \ \text{Между } X_1 \text{ и } Y \text{ нет зависимости}.
+$$
+Альтернативная ей гипотеза такова
+$$
+\mathsf H_a : \ \text{Между } X_1 \text{ и } Y \text{ есть зависимость}.
+$$
+С точки зрения математики, нулевая и альтернативная гипотезы говорят не что иное, как
+$$
+\mathsf H_0 : \ \theta_1 = 0,
+$$
+$$
+\mathsf H_a: \ \theta_1 \neq 0.
+$$
+Действительно, в случае $\theta_1 = 0$ модель переписывается в виде $Y = \theta_0$ и значения $X$ не учитываются вовсе. 
+
+Для проверки гипотезы необходимо определить, насколько значение нашей оценки $\widehat{\theta_1}$ истинного параметра $\theta_1$ далеко от нуля. Ясно, что это зависит от стандартной ошибки $\mathsf{SE}(\widehat{\theta_1})$. Если последняя мала, то даже достаточно малые значения $\theta_1^\ast$ могут доказывать, что $\theta_1 \neq 0$. Если же ошибка велика, то и значение $|\widehat{\theta_1}|$ должно быть велико, чтобы отвергнуть нулевую гипотезу. На практике обычно используют $t$-критерий Стьюдента. Для этого вычисляют статистику
+$$
+t = \frac{|\widehat{\theta_1} - 0|}{\mathsf{SE}(\widehat{\theta_1})} = \frac{|\widehat{\theta_1}|}{\mathsf{SE}(\widehat{\theta_1})}.
+$$
+Сравнивая фактическое и табличное значение $t_{1 - \varepsilon/2}$ на уровне доверия $1 - \varepsilon$ с числом степеней свободы $(n - 2)$ принимается решение:
+\begin{enumerate}
+\item	Если $t_{1 - \varepsilon/2} < t$ , то гипотеза $\mathsf H_0$ отклоняется и оценка $\widehat{\theta_1}$ признается статистически значимой на уровне значимости $\varepsilon$.
+\item	Если $t_{1 - \varepsilon/2} \geq t$, то гипотеза $\mathsf H_0$ принимается и оценка $\widehat{\theta_1}$ признается статистически незначимой на уровне значимости $\varepsilon$.
+\end{enumerate}
+Конечно, нас интересует, чтобы выполнялся первый пункт, иначе наша модель, с точки зрения статистики, не отражает реальной зависимости между переменными.
+
+В случае с мобильными телефонами при $\varepsilon = 0.1$ мы получаем значение $t = 28.49$, что больше значения $t_{1 - \varepsilon/2} \approx 1.66$ из таблицы, значит гипотеза $\mathsf H_0$ отклоняется и принимается альтернативная гипотеза $\mathsf H_1$.
+В случае с самолетами мы получаем значение $t = 9.81$, что снова больше значения $t_{1 - \varepsilon/2}$ из таблицы, значит гипотеза $\mathsf H_0$ отклоняется и принимается альтернативная гипотеза $\mathsf H_1$.
+\begin{remark}
+Конечно, можно проверять и гипотезу о равенстве $\theta_1$ какому-то конкретному значению. Для этого имеет смысл использовать статистику
+$$
+t = \frac{|\widehat{\theta_1} - \theta_1|}{\mathsf{SE}(\widehat{\theta_1})}.
+$$
+Дальнейшие действия абсолютно такие же, как в приведенном алгоритме.
+\end{remark}
+\begin{remark}
+Аналогичным образом можно проверять гипотезы и относительно значений параметра $\theta_0$. Подробнее об этом мы поговорим в разделе, посвященном множественной регрессии.
+\end{remark}
+
+
+\subsection{Проверка гипотез для примера}
+Все необходимые значения для подсчета уже вычислены. Пусть, опять же, $\varepsilon = 0.1$. В нашем случае 
+$$
+t = \frac{|\widehat{\theta_1}|}{\mathsf{SE}(\widehat{\theta_1})} = \frac{0.93}{0.13} \approx 7.15.
+$$
+что больше, чем $1.86$, значит гипотеза $\mathsf H_0$ отклоняется и принимается альтернативная гипотеза $\mathsf H_1$. Тем самым установлен ненулевой отклик на предиктор, зависимость имеется.
+
+\subsection{Оценка точности модели}
+Если нулевая гипотеза отвергнута в пользу альтернативной гипотезы, довольно естественно задаться целью определить степень того, насколько модель подходит под данные. Обычно такую «оценку» линейной регрессии дают две величины: среднеквадратическое отклонение остатков ($\mathsf{RSE}$ – residual standard error) и $\mathsf R^2$ статистика. 
+
+В модели мы четко видим, что каждый опыт наделен некоторой ошибкой $\varepsilon$. Из-за этой ошибки, даже зная реальные значения коэффициентов $\theta_0$ и $\theta_1$, мы не сможем точно предсказать значение $Y$, зная значение $X_1$. $\mathsf{RSE}$ -- оценка среднего квадратичного отклонения $\sigma^2$ ошибки $\varepsilon$. Грубо говоря, она показывает насколько построенная модель отличается от «настоящей» модели и оценивает <<усредненный>> корень из суммы квадратов ошибок модели. $\mathsf{RSE}$, как мы уже знаем, может быть вычислена по формуле
+$$
+\widehat{\sigma_0} = \mathsf{RSE} = \sqrt{\frac{1}{n - 2}\sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2}.
+$$
+Так как $\mathsf{RSE}$ измеряется в тех же единицах, что и $Y$, не всегда понятно, хороший ли получается показатель. $\mathsf R^2$ статистика, в отличие от $\mathsf{RSE}$, величина безразмерная и лежит между нулем и единицей. Для вычисления $\mathsf R^2$, используют формулу
+$$
+\mathsf R^2 = 1 - \frac{\sum\limits_{i = 1}^n (Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_i)^2 }{\sum\limits_{i = 1}^n \left(Y_i - \overline{Y} \right)^2}.
+$$
+Ясно, что если построенная идеально соответствует исходным данным, то все слагаемые в последней дроби числителя равны нулю и, тогда и только тогда, $\mathsf R^2 = 1$ -- модель идеальна. Наоборот, если $\widehat{\theta_1} = 0$, то есть модель не зависит от $X_1$, то $\mathsf R^2 = 0$ (так как в случае $\widehat{\theta_1} = 0$ имеем $\widehat{\theta_0} = \overline{Y}$), и модель совершенно несостоятельна, так как не отражает никакой зависимости между откликом и предиктором.
+
+Несмотря на то, что значения $\mathsf R^2$ статистики лежат между нулем и единицей, мы все равно не можем сказать, какое значение $\mathsf R^2$ является хорошим. Например, в некоторых задачах физики мы точно знаем, что зависимость линейна с незначительной ошибкой, и будем ожидать коэффициент   очень близким к единице, а маленькое значение коэффициента будет свидетельствовать о серьезной проблеме в эксперименте, из которого брались данные. Во многих же других областях, как биология, маркетинг и проч., линейная модель является довольно грубой аппроксимацией данных, и ошибки часто велики.
+
+Напомним, что выборочная корреляция $X_1$ и $Y$ определяется, как
+$$
+r\left(X_1, Y \right) = \frac{\sum\limits_{i = 1}^n \left(x_i - \overline{X_1} \right)\left(Y_i - \overline{Y}\right)}{\sqrt{\sum\limits_{i = 1}^n \left(x_i - \overline{X_1} \right)^2}\sqrt{\sum\limits_{i = 1}^n \left(Y_i - \overline{Y} \right)^2}}
+$$
+Можно показать, что, как оказывается, $\mathsf R^2 = r^2(Y, \widehat{\theta_0} + \widehat{\theta_1}X_1)$.
+
+В случае примера с мобильными телефонами мы получаем $\mathsf{RSE} = 3.04$ и $\mathsf  R^2 = 0.89$, из чего, согласно вышесказанному, мы можем сделать вывод, что с точки зрения статистики наша модель работает неплохо и действительно может описывать рассматриваемую зависимость.
+
+В случае примера с самолетами мы получаем $\mathsf{RSE} = 1.73$ и $\mathsf R^2 = 0.49$. Характеристики данной модели намного хуже, чем предыдущей. 
+
+\subsection{Оценка точности модели для примера}
+Для нашего примера формулы переписываются в следующем виде:
+$$
+\mathsf{RSE} = \sqrt{\frac{1}{10 - 2}\sum\limits_{i = 1}^{10} \left(Y_i - 4.06 - 0.93 \cdot x_i \right)^2},
+$$
+$$
+\mathsf R^2 = 1 - \frac{\sum\limits_{i = 1}^{10} \left(Y_i - 4.06 - 0.93 \cdot x_i \right)^2 }{\sum\limits_{i = 1}^{10} \left(Y_i - \overline{Y} \right)^2}.
+$$
+Проведя вычисления, получаем
+$$
+\mathsf{RSE} = 2.77, \quad \mathsf R^2 = 0.87,
+$$
+что свидетельствует о том, что модель, с точки зрения статистики, хорошая.
+
+\newpage
+\section{Множественная линейная регрессия}
+
+Простейшая линейная регрессия позволяет решить задачу предсказания значения одной переменной, зная другую. Но на практике интересующее нас значение часто зависит более, чем от одной переменной. Скажем объемы продаж компании зависят как от того, сколько потрачено на рекламу телефонов, так и от того, сколько потрачено на рекламу самолетов. Как нам расширить наш анализ на большее количество переменных? 
+\subsection{Основные определения и матричные обозначения}
+Достаточно подробно изучив одномерную регрессию, по аналогии мы можем записать модель множественной линейной регрессии в следующем виде
+$$
+Y = \theta_0 + \theta_1X_1 + \theta_2X_2 + ... + \theta_pX_p + \varepsilon,
+$$
+где $X_1, X_2, ..., X_p$ -- (неслучайные) входные данные, по которым мы пытаемся определить (случайную) переменную $Y$ (отклик), а $\varepsilon$ -- некоторая случайная ошибка. Итак, зависимость между $Y$ и $X_1$, $X_2$, ..., $X_p$ предполагается линейной с точностью до некоторой ошибки $\varepsilon$.
+\begin{definition}
+Модель, описываемая зависимостью
+$$
+Y = \theta_0 + \theta_1 X_1 + \theta_2 X_2 + ... + \theta_p X_p + \varepsilon,
+$$
+где $\theta_0, \theta_1, ..., \theta_p$ -- числовые параметры, $X_1, X_2, ..., X_p$ -- неслучайные параметры, значения которых либо заданы, либо наблюдаются (иначе говоря -- известны), $\varepsilon$ -- случайная ошибка, называется моделью множественной линейной регрессии.
+\end{definition}
+Часто используют и следующие два определения.
+\begin{definition}
+Функция 
+$$
+f(X_1, X_2, ..., X_p) = \theta_0 + \theta_1 X_1 + \theta_2 X_2 + ... + \theta_p X_p
+$$	
+в модели множественной линейной регрессии называется линией регрессии $Y$ на $X_1$, $X_2$, ..., $X_p$.
+\end{definition}
+\begin{definition}
+Уравнение
+$$
+Y = \theta_0 + \theta_1 X_1 + \theta_2 X_2 + ... + \theta_p X_p
+$$	
+в модели множественной линейной регрессии называется уравнением регрессии $Y$ на $X_1$, $X_2$, ..., $X_p$.
+\end{definition}
+Как же определить коэффициенты модели на конкретных наблюдаемых значениях $X_1$, $X_2$, ..., $X_p$ и $Y$? Давайте опишем схему подробнее. Начнем же снова с того, что аккуратно выпишем: а что дано?
+
+Ясно, что на каждом $i$-ом наблюдении мы получаем значение $Y_i$ по значениям $(x_{i1}, x_{i2}, ..., x_{ip})$ предикторов $X_1, X_2, ..., X_p$, соответственно, а в каждом наблюдении выполняется равенство
+$$
+Y_i = \theta_0 + \theta_1x_{i1} + \theta_2x_{i2} + ... + \theta_px_{ip} + \varepsilon_i, \quad i \in \{1, 2, ..., n\}
+$$
+Далее нам будет удобно работать в матричных обозначениях. Введем дополнительные обозначения $x_{10} = x_{20} = ... = x_{n0} = 1$ и 
+$$
+X = \begin{pmatrix}
+x_{10} & x_{11} & \hdots & x_{1p} \\
+x_{20} & x_{21} & \hdots & x_{2p} \\
+\vdots & \vdots & \ddots & \vdots \\
+x_{n0} & x_{n1} & \hdots & x_{np}
+ \end{pmatrix}, \quad Y = \begin{pmatrix}
+ y_{1} \\
+ y_2 \\
+ \vdots \\
+ y_n
+ \end{pmatrix}, \quad \Sigma = \begin{pmatrix}
+ \varepsilon_1 \\
+ \varepsilon_2 \\
+ \vdots \\
+ \varepsilon_n
+ \end{pmatrix}, \quad 
+ \Theta = \begin{pmatrix}
+ \theta_0 \\
+ \theta_1 \\
+ \vdots \\
+ \theta_p
+ \end{pmatrix}.
+$$
+Тогда нашу модель в матричном виде можно переписать, как
+$$
+Y = X \cdot \Theta + \Sigma.
+$$
+\begin{remark}
+По сути дела, введение дополнительных обозначений -- суть введение еще одного предиктора $X_0$, который в каждом наблюдении принимает одно и то же значение, равное $1$. При таком соглашении ясно, что рассматриваемая нами модель
+$$
+Y = \theta_0 + \theta_1X_1 + \theta_2X_2 + ... + \theta_pX_p + \varepsilon
+$$	
+эквивалентно переписывается в виде
+$$
+Y = \theta_0 X_0 + \theta_1 X_1 + \theta_2X_2 + ... + \theta_pX_p + \varepsilon.
+$$
+\end{remark}
+Отметим также следующее часто встречающееся определение.
+\begin{definition}
+Матрица $X$, введенная выше, часто называется регрессором.	
+\end{definition}
+Теперь перейдем к поиску коэффициентов множественной регрессии.
+\subsection{МНК для множественной регрессии}
+Для нахождения оценок неизвестных параметров аналогично тому, что было сделано в одномерном случае, применим МНК. Тем самым оценки $\widehat{\theta_0}, \widehat{\theta_1}, ..., \widehat{\theta_p}$ коэффициентов $\theta_0, \theta_1, ..., \theta_p$ находятся из решения задачи минимизации функции $\varepsilon(\theta_0, \theta_1, ..., \theta_p)$, зависящей уже от $(p+1)$-ой переменной
+$$
+\varepsilon(\theta_0, \theta_1, ..., \theta_p) = \sum\limits_{i =  1}^n\left(Y_i - \theta_0 - \theta_1x_{i1} - \theta_2x_{i2} - ... - \theta_px_{ip}\right)^2.
+$$
+Так как на самом деле нам нужно не наименьшее значение функции, а коэффициенты, ее минимизирующие, то решается задача
+$$
+\arg\min_{\theta_0, ..., \theta_p} \sum\limits_{i =  1}^n\left(Y_i - \theta_0 - \theta_1x_{i1} - \theta_2x_{i2} - ... - \theta_px_{ip}\right)^2.
+$$
+\begin{definition}
+Оценкой метода наименьших квадратов для неизвестных параметров $\theta_0$, $\theta_1$, ...,$\theta_p$ модели  множественной регрессии называется набор значений параметров, минимизирующий выражение
+$$
+\varepsilon(\theta_0, \theta_1, ..., \theta_p) = \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_{i1} - \theta_2x_{i2} - ... -\theta_p x_{ip} \right)^2.
+$$
+\end{definition}
+Поставленную задачу можно было бы решить ровно так, как мы делали ранее, но вычислений становится больше, и они становятся более громоздкими. Сформулируем окончательную теорему и воспользуемся геометрическими соображениями для ее пояснения.
+\begin{theorem}
+Пусть столбцы регрессора $X$ линейно независимы, а $n > (p+1)$ (количество наблюдений больше, чем количество неизвестных параметров модели). Минимум функции
+$$
+\varepsilon(\theta_0, \theta_1, ..., \theta_p) = \sum\limits_{i = 1}^n \left(Y_i - \theta_0 - \theta_1 x_{i1} - \theta_2x_{i2} - ... -\theta_p x_{ip} \right)^2
+$$
+единственен и достигается при 
+$$
+\Theta = \left(X^T X\right)^{-1}X^TY.
+$$
+\end{theorem}
+\begin{proof}
+Проведем обоснование для случая $p = 1$, то есть при двух неизвестных параметрах $\theta_0$ и $\theta_1$. В общем случае обоснование такое же, но становится менее геометричным.
+
+Пусть $X_0$, $X_1$ -- столбцы регрессора $X$, они линейно независимы, а значит порождают двумерное пространство $L = \mathbb R^2$. Кроме того, 
+$$
+X \Theta = X_0 \theta_0 + X_1 \theta_1 \in L.
+$$
+Из геометрических соображений (рисунок \ref{proof1}) ясно, что, согласно методу наименьших квадратов, мы минимизируем квадрат длины $Y - X \Theta$ (последний вектор обозначен пунктиром). Понятно, что длина (а значит и квадрат длины) минимален, когда вектор $Y - X \Theta$ ортогонален $L$, то есть ортогонален каждому вектору $X_0$ и $X_1$:
+$$
+(Y - X \Theta) \perp X_i, \ i = 0, 1.
+$$
+Иными словами,
+$$
+X^T(Y - X \Theta) = 0 \Leftrightarrow X^T Y - X^T X \Theta = 0.
+$$
+Так как $\det(XX^T) \neq 0$, то
+$$
+\Theta = (X^TX)^{-1}X^TY.
+$$
+\end{proof}
+Итого, 
+$$
+\widehat \Theta = (X^TX)^{-1}X^TY.
+$$
+\begin{remark}
+Конечно, при решении практических задач полученные формулы в явном виде применять приходится редко -- соответствующие функции вшиты в большинство математических пакетов.
+\end{remark}
+Зная оценки коэффициентов модели, предсказание может быть сделано в соответствии с формулой
+$$
+Y = \widehat{\theta_0} + \widehat{\theta_1} X_1 + \widehat{\theta_2} X_2 + ... + \widehat{\theta_p} X_p.
+$$
+Обратимся к примеру построения многомерной регрессии на основе ранее рассмотренных примеров. Рассмотрим вот какой вопрос: как зависит суммарный объем продаж самолетов и телефонов от вклада в рекламу каждого товара по отдельности? Распределение исходных данных можно увидеть на рисунке \ref{example_multi}.
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_multi.png}
+	\caption{Зависимость суммарного объема продаж от затрат на рекламу телефонов и на рекламу самолетов}
+		\label{example_multi}
+\end{figure}
+Ясно, что в нашем случае количество предикторов равно двум, а значит модель имеет следующий вид:  
+$$
+Y = \theta_0 + \theta_1 X_1 + \theta_2 X_2 + \varepsilon.
+$$
+Найдем оценки $\widehat{\theta_0}$, $\widehat{\theta_1}$ и $\widehat{\theta_2}$ неизвестных  коэффициентов $\theta_0$, $\theta_1$ и $\theta_2$. Используя вышеприведенные формулы, имеем
+$$
+\widehat{\theta_0} = 27.20, \quad \widehat{\theta_1} = 1.08, \quad \widehat{\theta_2} = 0.86,
+$$
+и предсказание осуществляется из соотношения
+$$
+Y = 27.20 + 1.08 \cdot X_1 + 0.86 \cdot X_2.
+$$
+Попытки изобразить линию регрессии (плоскость) и разброс данных с разных ракурсов приведены на рисунках \ref{example_multi_regression}, \ref{example_multi_regression2} и \ref{example_multi_regression3}.
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_multi_regression.png}
+	\caption{Зависимость суммарного объема продаж от затрат на рекламу телефонов и на рекламу самолетов и регрессия}
+		\label{example_multi_regression}
+\end{figure}
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_multi_regression2.png}
+	\caption{Зависимость суммарного объема продаж от затрат на рекламу телефонов и на рекламу самолетов и регрессия}
+		\label{example_multi_regression2}
+\end{figure}
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{example_multi_regression3.png}
+	\caption{Зависимость суммарного объема продаж от затрат на рекламу телефонов и на рекламу самолетов и регрессия}
+		\label{example_multi_regression3}
+\end{figure}
+
+\subsection{Статистическая оценка параметров множественной линейной регрессии}
+В данном пункте аналогично тому, как было сделано в случае простейшей линейной регрессии, можно было бы подробно обсудить всевозможные статические характеристики параметров модели множественной регрессии. Мы не будем этого делать подробно, так как, с одной стороны, вся схема очень похожа, а с другой -- доставляет немало технических трудностей. Так что мы ограничимся лишь сводкой важных для практики результатов.
+
+Итак, мы снова будем исходить из следующих важных предположений (первые три из которых часто называют условиями Гаусса-Маркова):
+\begin{enumerate}
+	\item Случайные величины (ошибки) $\varepsilon_1, \varepsilon_2, ..., \varepsilon_n$ независимы и одинаково распределены;
+	\item Ошибки не носят систематического характера, то есть $\mathsf E \varepsilon_i = 0$, $i \in \{1, 2, ..., n\}$;
+	\item Дисперсии рошибок одинаковы, то есть $\mathsf D \varepsilon_i = \sigma^2 > 0$, $i \in \{1, 2, ..., n\}$ (гомоскедастичность);
+	\item $\varepsilon_i \sim \mathsf N_{0, \sigma^2}$.
+\end{enumerate}
+Не вдаваясь в детали свойств оценок $\widehat \Theta$ (предлагаем их сформулировать аналогичным простейшему случаю образом самостоятельно), перейдем сразу к практически значимым  вопросам -- формулам для доверительных интервалов. Для начала получим несмещенную оценку дисперсий $\sigma^2$ ошибок $\varepsilon_i$.
+\begin{lemma}
+	В предположении условий 1-4, оценка
+$$
+\widehat{\sigma^2_0} = \frac{1}{n - p - 1} \sum\limits_{i = 1}^n(Y_i - \widehat{\theta_0} - \widehat{\theta_1}x_{i1} - \widehat{\theta_2} x_{i2} - ... - \widehat{\theta_p} x_{ip})^2 = \frac{1}{n - p - 1}|Y - X \widehat \Theta|^2
+$$
+является несмещенной оценкой параметра $\sigma^2$.
+\end{lemma}
+Теперь можно дать явное выражение и для доверительного интервала.
+\begin{theorem}[Доверительный интервал для $\theta_i$]
+	В предположении условий 1 - 4, доверительный интервал уровня доверия $(1 - \varepsilon)$ для параметра $\theta_i$ -- это интервал
+$$
+\left(\widehat{\theta_i} - t_{1 - \varepsilon/2} \cdot \widehat{\sigma_0}\sqrt{(X^TX)^{-1}_{(i+1)(i+1)}}, \ \widehat{\theta_i} + t_{1 - \varepsilon/2}  \cdot \widehat{\sigma_0}\sqrt{(X^TX)^{-1}_{(i+1)(i+1)}} \right),
+$$
+где $t_{1 - \varepsilon/2}$ --  это $(1 - \varepsilon/2)$ квантиль распределения Стьюдента с $(n - p - 1)$ степенями свободы, а $(X^TX)^{-1}_{(i+1)(i+1)}$ -- элемент матрицы $(X^TX)^{-1}$, стоящий на пересечении $(i+1)$-ой строки и $(i+1)$-ого столбца.
+\end{theorem}
+Умея строить доверительные интервалы, ясно, как проверять гипотезы относительно значений коэффициентов регрессии. В частности, как решать задачу о проверке статистической значимости найденных оценок $\widehat{\theta_i}$, $i \in \{0, 1, ..., p\}$.
+\begin{corollary}[О проверке гипотез относительно параметров $\theta_i$]
+	Пусть проверяется гипотеза $\theta_i = \theta_i^0 \in \mathbb{R}$ против альтернативы $\theta_i \neq \theta_i^0$, то есть
+	$$
+	\mathsf H_0: \ \theta_i = \theta_i^0
+	$$
+	$$
+	\mathsf H_a: \ \theta_i \neq \theta_i^0.
+	$$
+Пусть 
+$$
+t = \frac{|\widehat{\theta_i} - \theta_i^0|}{\widehat{\sigma_0}\sqrt{(X^TX)^{-1}_{(i+1)(i+1)}}},
+$$
+где $(X^TX)^{-1}_{(i+1)(i+1)}$ -- элемент матрицы $(X^TX)^{-1}$, стоящий на пересечении $(i+1)$-ой строки и $(i+1)$-ого столбца и $t_{1 - \varepsilon/2}$ -- квантиль уровня $(1 - \varepsilon/2)$ распределения Стьюдента с $(n - p - 1)$ степенями свободы, тогда
+\begin{enumerate}
+\item Если $t > t_{1 - \varepsilon/2}$, то гипотеза $\mathsf H_0$ отклоняется на уровне значимости $\varepsilon$.
+\item Если $t \leq t_{1 - \varepsilon/2}$, то гипотеза $\mathsf H_0$ принимается на уровне значимости $\varepsilon$.
+\end{enumerate}
+
+\end{corollary}
+Примеры применения и интерпретации всех обсужденных методов мы подробно провели в простейшем случае, так что в этом пункте подробно на них не останавливаемся.
+\subsection{Оценка точности модели множественной регрессии}
+Как и в случае простейшей регрессии, будем рассматривать $\mathsf{RSE}$ и $\mathsf R^2$ оценки для нашей модели. Как и ранее, ошибка $\mathsf{RSE}$ задается соотношением
+$$
+\mathsf{RSE} = \widehat{\sigma_0} = \sqrt{\frac{1}{n - p - 1}\sum\limits_{i = 1}^n\left(Y_i - \widehat{\theta_0} - \widehat{\theta_1} x_{i1} - ... - \widehat{\theta_p} x_{ip} \right)^2} = 
+$$
+$$
+= \sqrt{\frac{|Y - X\widehat \Theta|^2}{n - p - 1}},
+$$
+и показывает <<усредненную>> сумму квадратов ошибок модели после того, как произведена оценка параметров $\theta_0$, $\theta_1$, ..., $\theta_p$. Аналогично простейшему случаю, вводится в рассмотрение и $\mathsf R^2$ статистика:
+$$
+\mathsf R^2 = 1 - \frac{\sum\limits_{i = 1}^n \left(Y_i - \widehat{\theta_0} - \widehat{\theta_1} x_{i1} - ... - \widehat{\theta_p} x_{ip} \right)^2 }{\sum\limits_{i = 1}^n (Y_i - \overline{Y})^2}
+$$
+Снова, аналогично простейшему случаю совершенно понятно, что если построенная идеально соответствует исходным данным, то все слагаемые в числителе последней дроби равны нулю и, тогда и только тогда, $\mathsf R^2 = 1$, то есть модель идеальна. Наоборот, если $\widehat{\theta_1} = \widehat{\theta_2} = ... = \widehat{\theta_p} = 0$, то есть модель не зависит от $X_1$, $X_2$, ..., $X_p$, то $\mathsf R^2 = 0$, и модель совершенно несостоятельна, так как не отражает никакой зависимости между откликом и предиктором. Как оказывается, значение $\mathsf R^2$ лишь увеличивается при добавлении новых предикторов к модели, даже если они очень слабо влияют на отклик.
+
+Можно показать, что взаимосвязь между $\mathsf R^2$ и корреляцией $r^2$ для случая многомерной регрессии такова:
+$$
+\mathsf{R}^2 = r^2\left(Y, \widehat{\theta_0} + \widehat{\theta_1}X_1 + .. + \widehat{\theta_p} X_p \right).
+$$
+
+В примере множественной регрессии с объемом продаж телефонов и  самолетов в зависимости от средств, <<вливаемых>> в рекламу, коэффициенты таковы: $\mathsf R^2 = 0.89$, а $\mathsf{RSE} = 11.04$. Такие значения свидетельствуют о высоком качестве модели.
+\subsection{Гипотеза о проверке статистической значимости линейной регрессионной модели}
+Одним из важнейших применений оценки $\mathsf R^2$ является проверка статистической  значимости построенной модели <<в целом>>, то есть проверка следующего предложения: а есть ли зависимость отклика $Y$ от предикторов $X_1$, $X_2$, ..., $X_p$? 
+
+В качестве нулевой гипотезы расморим гипотезу
+$$
+\mathsf H_0: \ \text{Все параметры } \theta_i \text{ модели равны нулю при } i \in \{1, 2, ..., p \},
+$$
+а в качестве альтернативной гипотезы
+$$
+\mathsf H_a: \ \text{Хотя бы один из параметров } \theta_i \text{ не равен нулю при } i \in \{1, 2, ..., p \}.
+$$
+Короче это можно записать так:
+$$
+\mathsf H_0: \ \theta_1 = \theta_2 = ... = \theta_p = 0,
+$$
+$$
+\mathsf H_1: \ \theta_1^2 + \theta_2^2 + ... + \theta_p^2 \neq 0.
+$$
+Тест проверки гипотез осуществим с помощью $F$-статистики
+$$
+F = \frac{\mathsf R^2}{1 - \mathsf R^2}\frac{n - p - 1}{p}.
+$$
+Оказывается, что в условиях 1-4 введенная статистика имеет распределение Фишера с параметрами $(p, n - p - 1)$ (со степенями свободы $p$ и $n - p - 1$). Проверка гипотез осуществляется следующим образом.
+
+Пусть $\varepsilon > 0$ и $f_{1 - \varepsilon}$ -- квантиль распределения Фишера с праметрами $(p, n - p - 1)$ уровня $(1 - \varepsilon)$.
+\begin{enumerate}
+\item Если $F > f_{1 - \varepsilon}$, то гипотеза $\mathsf H_0$ отклоняется на уровне значимости $\alpha$, и, как следствие, построенная модель является статистически значимой.
+\item Если $F \leq f_{1 - \varepsilon}$, то гипотеза $\mathsf H_0$ принимается на уровне значимости $\alpha$, и, как следствие, построенная модель является статистически незначимой.	
+\end{enumerate}
+
+\section{Немного о полиномиальной регрессии}
+Как мы уже неоднократно отмечали, линейная регрессия предполагает линейную зависимость между откликом и предикторами. В реальных задачах зависимость может не быть линейной. Оказывается, модель линейной регрессии без существенных усложнений может быть расширена до модели так называемой полиномиальной регрессии. Модель простейшей полиномиальной регрессии имеет вид
+$$
+Y = \theta_0 + \theta_1 X + \theta_2 X^2 + ... +\theta_p X^p + \varepsilon.
+$$
+Важно отметить, что коэффициенты модели могут быть найдены с помощью МНК, описанного выше, ведь перед нами не что иное, как многомерная линейная регрессия, только вместо предикторов взяты степени $X$:
+$$
+X_1 = X, \ X_2 = X^2, ..., X_p = X^p.
+$$
+Значит, для обсчета такой модели (точнее, для нахождения оценок $\widehat{\theta_0}$, $\widehat{\theta_1}$, ..., $\widehat{\theta_p}$), мы можем использовать аппарат линейной регрессии. Обычно степени $X$ выше четвертой не встречаются, так как полиномиальные кривые могут получаться мало предсказуемой формы.
+
+Значения отклика $Y_i$ по значениям предиктора $x_i$ могут быть получены по правилу
+$$
+Y_i = \widehat{\theta_0} + \widehat{\theta_1} x_i + \widehat{\theta_2} x_i^2 + ... + \widehat{\theta_p} x_i^p, \quad i \in \{1, 2, ..., n \}.
+$$
+Предположим, что нам даны данные, как на рисунке \ref{pol}.
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{pol.png}
+	\caption{Набор данных для полиномиальной регрессии}
+		\label{pol}
+\end{figure}
+Результат полиномиальной регрессии при различных степенях $p$ можно увидеть на рисунке \ref{pol2}.
+\begin{figure}[h]
+	\centering\includegraphics[width=1\linewidth]{pol2.png}
+	\caption{Полиномиальная регрессии}
+		\label{pol2}
+\end{figure}
+Синим обозначена классическая линейная регрессия, зеленым – полиномиальная с полиномом второй степени, фиолетовым – полиномиальная с полиномом третьей степени. Видно, что полином третьей степени приближает исходные данные лучше, чем все остальные.
+
+Понятно, что полиномиальная регрессия -- лишь частный случай модели, обобщающей модель линейной регрессии. Можно взять какие-то функции $\varphi_1$, $\varphi_2$, ..., $\varphi_p$ и построить более общую модель
+$$
+Y = \theta_0 + \theta_1 \varphi_1(X) + \theta_2 \varphi_2(X) + ... + \theta_p \varphi_p(X) + \varepsilon,
+$$
+обсчет которой производится, конечно, точно так же, как и в полиномиальном случае. Кроме того, все оценки коэффициентов регрессии проводятся изложенным выше способам.
+\section{Заключение}
+В данной лекции мы рассмотрели подходы к решению задачи регрессии. Сам аппарат решения этой задачи достаточно хорошо изучен и подкреплен различными статистическими оценками, однако, как обычно, выбор конкретного набора функций $\varphi_i$ при построении обобщенной регрессии -- задача, которая отдается на откуп исследователю. Удачи!
+\end{document}

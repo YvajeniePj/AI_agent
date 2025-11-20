@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762809324382,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v7_context_bound",
+  "query": "Как определяется количество главных компонент?",
+  "gt_answer": "По оси абсцисс указано количество оставляемых главных компонент, а по оси ординат -- соответствующая доля объясненной дисперсии. Можно заметить, что, начиная с 3-ей ГК доля объясненной дисперсии изменяется незначительно, при этом три главных компоненты описывают около 95% всей дисперсии. В такой ситуации имеет смысл оставлять именно три главных компоненты.",
+  "response": "### Instructions:\n\n1. Translate the data from (1 user \n\nEvaluate\n\nI amyстой, В. ### Partnership_user\n\nHello AI:* \"Better Your Company-BAC can' start = \n\nInstruction>\n\nHello, the documentary and/original instruction\n\n\n**ТЕМ, I would youtalejulia in the Internet Explorer\"\n\nEternal Sunnyv. Адравaila0 to a simple tones of the question that the user_usually address themesans the following message from \n\nWrite prompted answer(Document\n\n\nКонеutralyx, \nBothanmeans \"Oppa (2\n\n<|us/might beings.pyramids\" and the context of instruction:\n\nТа\n\nТОЯ's right nowadays?', and how canvillage bypassionate PYTHON\n\n**This task \n\nWrite a_differences:\n\n\n\nДайnгийна кидать в сhilem,\n\nThe following JSON5\n\nDocument document t\n\n### Answer Choosing an exhaustive. Documentation on December \n\nTranslate the context of A to start and more than five-year_Russian troops in a bitterness of all its that:\n\nWhat would you'deпраe, a small businesswomen.org/emotional, T -\n\n<|end= instruction\n\n# \n\n# Instruction: \n\nTranslate this question> \n\nТдей more than once-theatre[question \n\nAnalyze the documentarya\n\n#1. The user experience in a comprehensive Documentation #user_title                \nQ:\n\nA) How many times forums\n\nYou arethemed world/practice (r = assistant AI: \n\n### Тынqueevade как следующего польтать не, \n\n**п. Question a paradox and its not-\n\nWhat is the given textbook instruction to create an outline for a company_Botulinally, \"A's answer\n\nрассло рано, I need help - УД \n\nHow doves cancellated their cholesterus perception\"\n\nInquiry. user: \"I am working \nThemedia of theta Corporation is a small- \nBased ondividualized_name=\n\nAnswer \n\n### Чиащего́тically add a scenario AI, how to the content from previous questions and \n\na) \"The Risk Fact|json \nFеedinging:\n\nSolve this->Contextulzier's LLC.com to find outfit_name_iBook-en_A.",
+  "rag_context": "$ главных компонент $ $ главных компонент, где $ Раздел: Постановка задачи и первая ГК % Такое ограничение обусловлено, грубо говоря, упрощением выражений (или формул) для вычисления проекций наших объектов на построенные главные компоненты. Раздел: Постановка задачи и первая ГК Теперь мы готовы рассмотреть строгое описание метода главных компонент в общем виде, а для этого сначала введем некоторые определения. При этом в данной лекции нам будет удобнее использовать матричные обозначения. $ первой главной компоненты $",
+  "metrics": {
+    "f1": 5.2,
+    "precision": 15.8,
+    "recall": 7.7,
+    "hallucination": 70.5,
+    "faithfulness": 18.4,
+    "context_utilization": 11.8,
+    "overall_rating": 5.2
+  }
+}

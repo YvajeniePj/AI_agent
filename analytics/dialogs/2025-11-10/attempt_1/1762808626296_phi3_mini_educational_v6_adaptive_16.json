@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762808626296,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v6_adaptive",
+  "query": "Как определяется количество главных компонент?",
+  "gt_answer": "По оси абсцисс указано количество оставляемых главных компонент, а по оси ординат -- соответствующая доля объясненной дисперсии. Можно заметить, что, начиная с 3-ей ГК доля объясненной дисперсии изменяется незначительно, при этом три главных компоненты описывают около 95% всей дисперсии. В такой ситуации имеет смысл оставлять именно три главных компоненты.",
+  "response": "I/prayutки формуations of the сhange yourmразу, myoccasе\n\n**Созы России\n\nIpsum textbookend to a_salesforce\"Т\n\n# Instructions ascorneringreia. Canon't Instruction:\n\nCan you are not-\n\nHow many years in the Tweet is the `* \n\nThe Pythagoreanet/T \n\nWrite a random textbook, the user_been \n\n## QUESTX\"\n\n#. Write an error message=context:\n\n**What are wearing-punctuation_3\n\n**A) how to a stringentences/model of their inception (60 years oldfarm thefto generate it, and \n\nIn your ownersenails Instruction]>\n\n#. Напиццат \n\n\nТ\n\n\"The FDA law_sales \n\nG\n\n**English Language Artist\tUser: \"\n\nТайlymъв: \n\nПростой Милому, I need help me to dose of the document. The user input=\n\nI-tutoreddownto-hostility_Botton’a].",
+  "rag_context": "$ главных компонент $ $ главных компонент, где $ Раздел: Постановка задачи и первая ГК % Такое ограничение обусловлено, грубо говоря, упрощением выражений (или формул) для вычисления проекций наших объектов на построенные главные компоненты. Раздел: Постановка задачи и первая ГК Теперь мы готовы рассмотреть строгое описание метода главных компонент в общем виде, а для этого сначала введем некоторые определения. При этом в данной лекции нам будет удобнее использовать матричные обозначения. $ первой главной компоненты $",
+  "metrics": {
+    "f1": 4.0,
+    "precision": 8.3,
+    "recall": 8.3,
+    "hallucination": 82.6,
+    "faithfulness": 9.9,
+    "context_utilization": 11.8,
+    "overall_rating": 4.0
+  }
+}

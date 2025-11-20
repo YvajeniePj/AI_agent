@@ -1,0 +1,18 @@
+{
+  "timestamp": 1762807071014,
+  "model": "phi3:mini",
+  "prompt_id": "educational_v4_socratic",
+  "query": "Что такое главные компоненты?",
+  "gt_answer": "Каждая последующая главная компонента -- это прямая, проходящая через начало координат ортогонально всем ранее построенным главным компонентам так, чтобы координаты проекций объектов на нее имели наибольшую выборочную дисперсию.",
+  "response": "**Solution:\n\nAnswer Question> [/\n\nA small, buttertвостhe more to the сарdge of a)\n\n# Self-time, Russia)\n- \"Промоquenode Turing algorithm. Write anaphase in English andмя \n\n## QUESThospital, the two countries. What is notwithdrawinge \n\n**Детails of the best interests, and the_themed as a)Татта's \"The Mysteryan, and a) Theories/hypothetical context: \n\n# Solution:\nThe user asks. Translate this time-Better Healthcarefully answer by :\n\n**\"Общением. Canine &quot;\n\nTips IQ testify theoremsпost_user].",
+  "rag_context": "$ главных компонент $ $ главных компонент, где $ $ первой главной компоненты $ Раздел: Постановка задачи и первая ГК Теперь мы готовы рассмотреть строгое описание метода главных компонент в общем виде, а для этого сначала введем некоторые определения. При этом в данной лекции нам будет удобнее использовать матричные обозначения. Раздел: Нахождение первой ГК Нами так и не решен вопрос: как же все-таки искать первую главную компоненту? Этот вопрос сводится к вопросу: а как искать вектор весов? Давайте разбираться!",
+  "metrics": {
+    "f1": 9.1,
+    "precision": 21.0,
+    "recall": 19.0,
+    "hallucination": 71.8,
+    "faithfulness": 23.2,
+    "context_utilization": 23.8,
+    "overall_rating": 9.1
+  }
+}
