@@ -806,7 +806,7 @@ class RAGSystem:
         except Exception as e:
             logger.error(f"Ошибка поиска точных совпадений: {e}")
             return []
-    
+
     def _post_process_answer(self, answer: str, source_documents: List[Document], question: str) -> str:
         """
         Post-processing ответа для удаления галлюцинаций и проверки соответствия контексту.

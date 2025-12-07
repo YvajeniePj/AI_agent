@@ -64,8 +64,8 @@ const App = () => {
 3. Если сообщение пользователя короткое (1-3 слова) и НЕ содержит "?" - это скорее всего ОТВЕТ на твой вопрос.
 
 ПРАВИЛА ОТВЕТОВ:
-- Если пользователь отвечает на твой проверочный вопрос: оцени ответ, дай обратную связь, можешь задать следующий вопрос по теме
-- Если пользователь задает новый вопрос: отвечай на него, используя информацию из лекций
+- Если пользователь отвечает на твой проверочный вопрос: оцени ответ, дай обратную связь, НО НЕ задавай новый вопрос после обратной связи
+- Если пользователь задает новый вопрос: отвечай на него, используя информацию из лекций, и задай проверочный вопрос в конце
 - Если информации нет в лекциях: скажи "Этот вопрос не рассматривается в доступных лекциях" и НЕ задавай проверочный вопрос
 
 Правила точности:
@@ -91,7 +91,8 @@ const App = () => {
  — нет слов «Короткий заголовок…», «Режим…», «Источник: Раздел…»;
  — нет технических меток вида [h], \label{}, «Страница» и т.п.;
  — нет RU/EN мешанины и искажений терминов;
- — источник оформлен в требуемой строке.`
+ — источник оформлен в требуемой строке.
+ — КРИТИЧНО: НИКОГДА не используй технические метки типа "### ОБЪЯСНЕНИЕ:", "### ОБРАТНАЯ СВЯЗЬ:", "### УПРАЖНЕНИЕ:" в ответе. Отвечай естественным языком без таких меток.`
 
 
 
@@ -120,12 +121,13 @@ const App = () => {
       }
       document.head.appendChild(mathJaxScript)
 
-      // Упрощенная конфигурация MathJax
+      // Упрощенная конфигурация MathJax с поддержкой разных форматов
       window.MathJax = {
         tex: {
-          inlineMath: [['$', '$']],
-          displayMath: [['$$', '$$']],
-          processEscapes: true
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true,
+          processEnvironments: true
         },
         startup: {
           ready: () => {
@@ -205,12 +207,26 @@ const App = () => {
       const response = await fetch('http://localhost:3001/api/tags')
       if (response.ok) {
         const data = await response.json()
-        if (data.models) {
+        console.log('Ответ от Ollama API:', data)
+        // Ollama API возвращает {models: [...]}
+        if (data.models && Array.isArray(data.models)) {
           setAvailableModels(data.models)
+          console.log(`Загружено моделей: ${data.models.length}`)
+        } else if (Array.isArray(data)) {
+          // Если ответ - просто массив
+          setAvailableModels(data)
+          console.log(`Загружено моделей: ${data.length}`)
+        } else {
+          console.warn('Неожиданный формат ответа от Ollama:', data)
         }
+      } else {
+        console.error(`Ошибка загрузки моделей: HTTP ${response.status}`)
+        const errorText = await response.text()
+        console.error('Текст ошибки:', errorText)
       }
     } catch (error) {
-      console.log('Ошибка загрузки моделей:', error)
+      console.error('Ошибка загрузки моделей:', error)
+      console.error('Убедитесь, что прокси-сервер запущен на порту 3001: python simple_proxy.py')
     }
   }
 
@@ -228,9 +244,15 @@ const App = () => {
           if (p && p.system_prompt_id) byId[p.system_prompt_id] = p
         })
         setPromptsById(byId)
+        console.log(`Загружено промптов: ${(data.prompts || []).length}`)
+      } else {
+        console.error(`Ошибка загрузки промптов: HTTP ${response.status}`)
+        const errorText = await response.text()
+        console.error('Текст ошибки:', errorText)
       }
     } catch (error) {
-      console.log('Ошибка загрузки промптов:', error)
+      console.error('Ошибка загрузки промптов:', error)
+      console.error('Убедитесь, что RAG API сервер запущен на порту 8000: python rag_api_server.py')
     }
   }
 
@@ -256,10 +278,16 @@ const App = () => {
         const data = await response.json()
         if (data.lectures) {
           setAvailableLectures(data.lectures)
+          console.log(`Загружено лекций: ${data.lectures.length}`)
         }
+      } else {
+        console.error(`Ошибка загрузки лекций: HTTP ${response.status}`)
+        const errorText = await response.text()
+        console.error('Текст ошибки:', errorText)
       }
     } catch (error) {
-      console.log('Ошибка загрузки лекций:', error)
+      console.error('Ошибка загрузки лекций:', error)
+      console.error('Убедитесь, что RAG API сервер запущен на порту 8000: python rag_api_server.py')
     }
   }
 
@@ -270,11 +298,73 @@ const App = () => {
     console.log(`Лекция изменена на: ${lectureName}`)
   }
 
+  // Функция форматирования текста с правильным экранированием HTML
+  // Сохраняет формулы для MathJax, экранирует остальной текст
+  const formatMathText = (text = '') => {
+    if (!text) return ''
+    
+    const textStr = String(text)
+    const placeholders = []
+    let placeholderIndex = 0
+    
+    // Временно заменяем формулы на плейсхолдеры
+    // ВАЖНО: Обрабатываем в правильном порядке - сначала блочные, потом инлайн
+    // Блочные формулы: \[...\] (обрабатываем первыми, так как они длиннее)
+    let processed = textStr.replace(/\\\[([\s\S]*?)\\\]/g, (match, formula) => {
+      const placeholder = `__MATH_DISPLAY_${placeholderIndex}__`
+      placeholders[placeholderIndex] = `\\[${formula}\\]`
+      placeholderIndex++
+      return placeholder
+    })
+    
+    // Блочные формулы: $$...$$
+    processed = processed.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
+      const placeholder = `__MATH_DISPLAY_${placeholderIndex}__`
+      placeholders[placeholderIndex] = `$$${formula}$$`
+      placeholderIndex++
+      return placeholder
+    })
+    
+    // Инлайн формулы: \(...\) (обрабатываем перед $, так как они длиннее)
+    processed = processed.replace(/\\\(([^\)]+)\\\)/g, (match, formula) => {
+      const placeholder = `__MATH_INLINE_${placeholderIndex}__`
+      placeholders[placeholderIndex] = `\\(${formula}\\)`
+      placeholderIndex++
+      return placeholder
+    })
+    
+    // Инлайн формулы: $...$ (обрабатываем последними)
+    processed = processed.replace(/\$([^$\n]+)\$/g, (match, formula) => {
+      const placeholder = `__MATH_INLINE_${placeholderIndex}__`
+      placeholders[placeholderIndex] = `$${formula}$`
+      placeholderIndex++
+      return placeholder
+    })
+    
+    // Экранируем HTML символы в обычном тексте
+    processed = processed
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br/>')
+    
+    // Восстанавливаем формулы обратно
+    placeholders.forEach((formula, index) => {
+      processed = processed.replace(`__MATH_INLINE_${index}__`, formula)
+      processed = processed.replace(`__MATH_DISPLAY_${index}__`, formula)
+    })
+    
+    return processed
+  }
+
   // Функция рендеринга MathJax (упрощенная версия - только базовая структура)
   const renderMathJax = (text) => {
-    let formattedText = text
+    if (!text) return ''
     
-    // Обрабатываем заголовки лемм/теорем
+    // Сначала форматируем текст с правильным экранированием
+    let formattedText = formatMathText(text)
+    
+    // Обрабатываем заголовки лемм/теорем (после экранирования)
     formattedText = formattedText.replace(/^(Лемма \d+\.\d+\.\d+)/gm, '<div class="lemma-header">$1</div>')
     formattedText = formattedText.replace(/^(Теорема \d+\.\d+\.\d+)/gm, '<div class="theorem-header">$1</div>')
     formattedText = formattedText.replace(/^(Определение \d+\.\d+\.\d+)/gm, '<div class="definition-header">$1</div>')
@@ -282,9 +372,6 @@ const App = () => {
     // Обрабатываем нумерованные списки
     formattedText = formattedText.replace(/^(\d+\.)/gm, '<div class="property-item"><span class="property-number">$1</span>')
     formattedText = formattedText.replace(/;$/gm, ';</div>')
-    
-    // НЕ ТРОГАЕМ LaTeX формулы - оставляем как есть для MathJax
-    // MathJax сам обработает $...$ и $$...$$
     
     return formattedText
   }
@@ -305,19 +392,41 @@ const App = () => {
   }
 
   // Функция для рендеринга сообщения с MathJax
-  // Компонент для рендеринга сообщений с MathJax (упрощенная версия)
+  // Компонент для рендеринга сообщений с MathJax (улучшенная версия)
   const MessageContent = ({ text }) => {
     const contentRef = useRef(null)
 
     useEffect(() => {
-      if (contentRef.current && text && window.MathJax) {
-        // Очищаем предыдущий рендер MathJax (если был)
-        if (window.MathJax.typesetClear) {
-          window.MathJax.typesetClear([contentRef.current])
-        }
+      if (!contentRef.current || !text) return
+      
+      // Ждем, пока MathJax полностью загрузится
+      if (!window.MathJax?.typesetPromise) {
+        // Если MathJax еще не загружен, ждем
+        const checkMathJax = setInterval(() => {
+          if (window.MathJax?.typesetPromise) {
+            clearInterval(checkMathJax)
+            renderMath()
+          }
+        }, 100)
         
-        // Рендерим заново
-        window.MathJax.typeset([contentRef.current])
+        // Таймаут на случай, если MathJax не загрузится
+        setTimeout(() => clearInterval(checkMathJax), 5000)
+        return
+      }
+      
+      renderMath()
+      
+      function renderMath() {
+        const node = contentRef.current
+        if (!node || !window.MathJax?.typesetPromise) return
+        
+        // Очищаем предыдущий рендер MathJax
+        window.MathJax.typesetClear?.([node])
+        
+        // Рендерим заново с использованием Promise для надежности
+        window.MathJax.typesetPromise([node]).catch(err => {
+          console.warn('MathJax render error:', err)
+        })
       }
     }, [text])
 
@@ -402,6 +511,7 @@ const App = () => {
       })
       
       if (!proxyResponse.ok) {
+        console.error('Прокси-сервер недоступен на порту 3001')
         setAgentStatus('disconnected')
         return
       }
@@ -415,12 +525,24 @@ const App = () => {
       })
       
       if (ollamaResponse.ok) {
-        setAgentStatus('connected')
+        const data = await ollamaResponse.json()
+        if (data.models && data.models.length > 0) {
+          setAgentStatus('connected')
+          console.log('Ollama подключен, доступно моделей:', data.models.length)
+        } else {
+          console.warn('Ollama подключен, но модели не найдены')
+          setAgentStatus('disconnected')
+        }
       } else {
+        const errorText = await ollamaResponse.text()
+        console.error('Ошибка подключения к Ollama:', ollamaResponse.status, errorText)
         setAgentStatus('disconnected')
       }
     } catch (error) {
-      console.log('Ошибка подключения:', error)
+      console.error('Ошибка подключения:', error)
+      console.error('Проверьте:')
+      console.error('1. Запущен ли прокси-сервер: python simple_proxy.py')
+      console.error('2. Запущен ли Ollama сервер')
       setAgentStatus('disconnected')
     }
   }
@@ -898,10 +1020,16 @@ const App = () => {
       const selectedPromptText = (promptsById[currentPromptId]?.system_prompt || '').trim()
       if (selectedPromptText) {
         fullPrompt += `\n\n— — —\nПОВЕДЕНЧЕСКИЙ ПРОМПТ (${currentPromptId}):\n${selectedPromptText}\n`
+        // Дополнительно подчеркиваем запрет меток для structured промпта
+        if (currentPromptId === 'educational_v8_structured') {
+          fullPrompt += `\nКРИТИЧНО ДЛЯ ЭТОГО ПРОМПТА: НИКОГДА не используй метки "### ОБЪЯСНЕНИЕ:", "### ОБРАТНАЯ СВЯЗЬ:", "### УПРАЖНЕНИЕ:", "### ВОПРАЖНЕНИЕ:", "### ВОПРОС ДЛЯ ПРОВЕРКИ:" в ответе. Отвечай естественным языком, просто структурируй текст абзацами.\n`
+        }
       }
       
       // Явно добавляем правило "ответ-сперва" для единообразия с бэкендом
       fullPrompt += `\nВАЖНО: СНАЧАЛА ДАЙ ПОЛНЫЙ ОТВЕТ ПО КОНТЕКСТУ (цельный и самодостаточный), А ЗАТЕМ ДОБАВЬ СТРОКУ 'Вопрос для проверки:' с одним коротким вопросом-проверкой. Никогда не начинай ответ с проверочного вопроса.\n`
+      fullPrompt += `КРИТИЧНО: НИКОГДА не используй технические метки типа "### ОБЪЯСНЕНИЕ:", "### ОБРАТНАЯ СВЯЗЬ:", "### УПРАЖНЕНИЕ:", "### ВОПРАЖНЕНИЕ:", "### ВОПРОС ДЛЯ ПРОВЕРКИ:" в ответе. Отвечай естественным языком без таких меток. Просто пиши текст, а проверочный вопрос начинай с "Вопрос для проверки:" или "Проверочный вопрос:" обычным текстом.\n`
+      fullPrompt += `КРИТИЧНО: НИКОГДА не пиши обратную связь или оценку ответа, если пользователь еще не ответил на твой вопрос. Обратная связь пишется ТОЛЬКО когда пользователь отвечает на твой проверочный вопрос.\n`
       
       // Добавляем контекст диалога
       fullPrompt += `\n\nКОНТЕКСТ ДИАЛОГА:\n${dialogContext}\n\n`
@@ -913,7 +1041,9 @@ const App = () => {
       if (!messageText.includes('?')) {
         fullPrompt += `3. ВНИМАНИЕ: НЕТ знака вопроса! Это ОТВЕТ на твой проверочный вопрос.\n`
         fullPrompt += `4. Твоя задача: Оценить ответ пользователя, дать обратную связь, похвалить или исправить.\n`
-        fullPrompt += `5. НЕ ищи информацию в лекциях - это ответ на твой вопрос!\n\n`
+        fullPrompt += `5. НЕ ищи информацию в лекциях - это ответ на твой вопрос!\n`
+        fullPrompt += `6. КРИТИЧНО: После обратной связи НЕ задавай новый вопрос. Просто заверши ответ обратной связью.\n`
+        fullPrompt += `7. НИКОГДА не используй технические метки типа "### ОБЪЯСНЕНИЕ:", "### ОБРАТНАЯ СВЯЗЬ:", "### УПРАЖНЕНИЕ:" в ответе. Отвечай естественным языком.\n\n`
       } else {
         fullPrompt += `3. ЕСТЬ знак вопроса - это НОВЫЙ ВОПРОС пользователя.\n`
         fullPrompt += `4. Отвечай на него, используя информацию из лекций.\n\n`

@@ -429,19 +429,16 @@ async def search_documents(query: str, limit: int = 5, lecture_filter: str = "al
                     "priority": doc.metadata.get("priority", 4),
                     "type": doc.metadata.get("type", "general")
                 })
+            # В simple-режиме используем все результаты как отфильтрованные
+            filtered_results = results
         else:
             # Используем улучшенный поиск с приоритизацией и фильтрацией
             results = rag_system.search_with_priority(query, limit, lecture_filter)
-        
-        # Дополнительная проверка качества результатов
-        filtered_results = []
-        for result in results:
-            content = result['content']
-            # В simple-режиме НЕ режем по relevance_score, только по длине и артефактам
-            if mode == "simple":
-                if (len(content) > 20 and not content.startswith(',') and not content.endswith(',')):
-                    filtered_results.append(result)
-            else:
+            
+            # Дополнительная проверка качества результатов
+            filtered_results = []
+            for result in results:
+                content = result['content']
                 # В smart-режиме сохраняем прежние пороги
                 if (len(content) > 20 and 
                     result['relevance_score'] > 0.1 and
@@ -1165,6 +1162,22 @@ async def set_prompt(prompt_id: str):
             raise HTTPException(status_code=404, detail=f"Промпт {prompt_id} не найден")
     except Exception as e:
         logger.error(f"Ошибка установки промпта: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/prompts/reload")
+async def reload_prompts():
+    """Перезагрузка промптов из файла"""
+    if not prompt_manager:
+        raise HTTPException(status_code=503, detail="Менеджер промптов не инициализирован")
+    
+    try:
+        success = prompt_manager.reload_prompts()
+        if success:
+            return {"success": True, "message": "Промпты перезагружены", "count": len(prompt_manager.prompts)}
+        else:
+            raise HTTPException(status_code=500, detail="Ошибка перезагрузки промптов")
+    except Exception as e:
+        logger.error(f"Ошибка перезагрузки промптов: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 # === API ENDPOINTS ДЛЯ АНАЛИТИКИ ===

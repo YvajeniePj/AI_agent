@@ -174,4 +174,16 @@ class PromptManager:
         
         logger.warning(f"Промпт {prompt_id} не найден для удаления")
         return False
+    
+    def reload_prompts(self) -> bool:
+        """Перезагрузка промптов из файла (без сохранения текущего промпта)"""
+        old_current = self.current_prompt_id
+        result = self.load_prompts()
+        # Восстанавливаем текущий промпт, если он все еще существует
+        if old_current:
+            for prompt in self.prompts:
+                if prompt["system_prompt_id"] == old_current:
+                    self.current_prompt_id = old_current
+                    break
+        return result
 
